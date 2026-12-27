@@ -238,6 +238,18 @@ function withPageMeta(path, res) {
     .transform(res);
 }
 
+// The deploy uploads the whole repo, so project files that aren't part of the website (settings, scripts, lesson
+// sources, database schema) would be readable by anyone. Answer 404 for them. The path is decoded and tidied
+// first, so an encoded or doubled-up address can't get around the check.
+function isProjectFile(path) {
+  let p = path;
+  try { for (let i = 0; i < 3 && p.includes("%"); i++) p = decodeURIComponent(p); } catch { return true; }
+  const parts = p.toLowerCase().split(/[\\/]+/).filter(Boolean);
+  if (parts.some(s => s.startsWith(".") && s !== ".well-known")) return true;
+  if (["content", "tools", "worker"].includes(parts[0])) return true;
+  return /\.(toml|sh|py|md|sql)$|^_worker\.js$/.test(parts[parts.length - 1] || "");
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === "OPTIONS") {
@@ -253,6 +265,10 @@ export default {
         return Response.redirect(SITE_URL + p + url.search, 301);
       }
       if (!env.ASSETS) return new Response("Not found", { status: 404 });
+      if (isProjectFile(p)) {
+        const page = await env.ASSETS.fetch(new Request(new URL("/404", url)));
+        return withSecurity(new Response(page.body, { status: 404, headers: { "Content-Type": "text/html; charset=utf-8" } }));
+      }
       // The app's own screens have no file of their own: serve the app shell for them. Anything else that
       // doesn't exist gets 404.html with a 404 status.
       // Search Console verification files must answer at their exact .html address, without the
