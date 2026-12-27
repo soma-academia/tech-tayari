@@ -142,7 +142,10 @@ label.q:first-child{margin-top:0}
 .listen{text-align:center;padding:16px 0}
 .byte{font-size:56px;color:var(--green)}
 .readcard p{margin:0;font-size:18px;line-height:1.6;text-align:left}
-.readcard p + p{margin-top:14px}
+.readcard p + p,.readcard ul + p{margin-top:14px}
+.readcard ul{margin:0;padding-left:22px;font-size:18px;line-height:1.5}
+.readcard p + ul{margin-top:8px}
+.readcard li + li{margin-top:9px}
 .rc-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .rc-head h3{font-family:Nunito,system-ui,sans-serif;margin:0;font-size:24px;line-height:1.2}
 .rc-ic{font-size:32px;line-height:1;flex:none}
@@ -285,7 +288,10 @@ svg.i{flex:none;vertical-align:-.2em}
 .lp-card h2{font-family:Nunito,system-ui,sans-serif;font-size:21px;margin:0 0 6px}
 .lp-card p{margin:0;line-height:1.6}
 .lp-card p + p{margin-top:12px}
-.lp-card ul{margin:6px 0 0;padding-left:20px}
+.lp-card ul{margin:6px 0 0;padding-left:20px;line-height:1.55}
+.lp-card li + li{margin-top:6px}
+.lp-card ul + p{margin-top:12px}
+.rv-item ul{margin:4px 0;padding-left:20px}
 .lp-list li{margin:6px 0}
 .lp-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0}
 /* Content review pages (/review) */

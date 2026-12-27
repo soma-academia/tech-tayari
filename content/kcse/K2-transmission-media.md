@@ -18,23 +18,79 @@ explainer:
 
 ### 🔌 Twisted pair and coaxial cable
 
-Twisted pair cable is made of pairs of insulated copper wires twisted around each other; the twisting reduces crosstalk (interference where a signal in one wire leaks into a neighbouring wire). Unshielded twisted pair (UTP) has no extra shielding and is the cheap, common LAN (Local Area Network) cable graded in categories such as Cat 5 (and Cat 5e) and Cat 6, the higher categories supporting faster speeds. A twisted pair network cable ends in an RJ-45 (Registered Jack 45) connector. Shielded twisted pair (STP) adds a foil or braided shield to protect against electromagnetic interference, but costs more. Twisted pair is cheap and easy to install, but suffers attenuation over long distances and has limited bandwidth. Coaxial cable has a central copper conductor, surrounded by an insulator (dielectric), a braided metal shield, and an outer plastic jacket. On networks it is fitted with a BNC (Bayonet Neill-Concelman) connector; on TV and satellite decoders it uses a screw-on F connector. Thin coaxial (thinnet) is flexible and used in LANs; thick coaxial (thicknet) is stiffer and carries signals further. Coaxial is more resistant to interference and has higher bandwidth than twisted pair, but is bulkier and more expensive; it is still used for TV aerials and satellite dishes.
+Twisted pair cable is made of pairs of insulated copper wires twisted around each other; the twisting reduces crosstalk (interference where a signal in one wire leaks into a neighbouring wire).
+- Unshielded twisted pair (UTP): has no extra shielding and is the cheap, common LAN (Local Area Network) cable graded in categories such as Cat 5 (and Cat 5e) and Cat 6, the higher categories supporting faster speeds.
+A twisted pair network cable ends in an RJ-45 (Registered Jack 45) connector.
+- Shielded twisted pair (STP): adds a foil or braided shield to protect against electromagnetic interference, but costs more.
+Twisted pair is cheap and easy to install, but suffers attenuation over long distances and has limited bandwidth.
+Coaxial cable has a central copper conductor, surrounded by an insulator (dielectric), a braided metal shield, and an outer plastic jacket.
+On networks it is fitted with a BNC (Bayonet Neill-Concelman) connector; on TV and satellite decoders it uses a screw-on F connector.
+- Thin coaxial (thinnet): flexible and used in LANs.
+- Thick coaxial (thicknet): stiffer and carries signals further.
+Coaxial is more resistant to interference and has higher bandwidth than twisted pair, but is bulkier and more expensive; it is still used for TV aerials and satellite dishes.
 
 ### 💡 Fibre optic cable
 
-Fibre optic cable carries data as pulses of light instead of electricity. Its parts are the core (very thin glass or plastic that carries the light), the cladding (surrounds the core and reflects light back into it), the buffer (a protective coating) and the jacket (the outer cover). Single-mode fibre has a very narrow core that carries one ray of light and is used over long distances; multimode fibre has a wider core that carries many rays and is used over shorter distances. Advantages: very high bandwidth, low attenuation so it carries data over long distances, immune to electromagnetic interference, very secure because it is hard to tap, and small and light. Disadvantages: expensive to buy and install, fragile, and difficult to join or repair, needing skilled technicians and special equipment. Kenya's undersea links such as SEACOM and TEAMS, which land at Mombasa, are fibre optic cables.
+Fibre optic cable carries data as pulses of light instead of electricity.
+Its parts are:
+- The core (very thin glass or plastic that carries the light).
+- The cladding (surrounds the core and reflects light back into it).
+- The buffer (a protective coating).
+- The jacket (the outer cover).
+Single-mode fibre has a very narrow core that carries one ray of light and is used over long distances. Multimode fibre has a wider core that carries many rays and is used over shorter distances.
+Advantages:
+- Very high bandwidth.
+- Low attenuation so it carries data over long distances.
+- Immune to electromagnetic interference.
+- Very secure because it is hard to tap.
+- Small and light.
+Disadvantages:
+- Expensive to buy and install.
+- Fragile.
+- Difficult to join or repair, needing skilled technicians and special equipment.
+Kenya's undersea links such as SEACOM and TEAMS, which land at Mombasa, are fibre optic cables.
 
 ### 📡 Microwave and satellite
 
-Microwave transmission sends high-frequency radio signals in a straight line between dish antennas, so the dishes must have a clear line of sight. Because the earth curves and buildings or hills block the signal, relay (repeater) stations are placed on hilltops and masts to receive, boost and pass the signal on. A communication satellite is a microwave relay station in space. Geostationary satellites orbit about 36,000 km above the equator and move with the earth's rotation, so they appear fixed above one spot. An earth station sends signals up to the satellite (uplink); the satellite's transponder receives, amplifies and changes the frequency of the signal, then sends it back down (downlink) to other earth stations over a very wide area. A VSAT (very small aperture terminal) is a small dish that lets a site such as a remote school, bank branch or petrol station connect by satellite. Satellites cover wide and remote areas, but are expensive to launch and maintain and the long distance causes a delay (latency).
+Microwave transmission sends high-frequency radio signals in a straight line between dish antennas, so the dishes must have a clear line of sight.
+Because the earth curves and buildings or hills block the signal, relay (repeater) stations are placed on hilltops and masts to receive, boost and pass the signal on. A communication satellite is a microwave relay station in space.
+Geostationary satellites orbit about 36,000 km above the equator and move with the earth's rotation, so they appear fixed above one spot.
+An earth station sends signals up to the satellite (uplink); the satellite's transponder receives, amplifies and changes the frequency of the signal, then sends it back down (downlink) to other earth stations over a very wide area.
+- VSAT (very small aperture terminal): a small dish that lets a site such as a remote school, bank branch or petrol station connect by satellite.
+Satellites cover wide and remote areas, but are expensive to launch and maintain and the long distance causes a delay (latency).
 
 ### 📻 Radio, infrared, Bluetooth and cellular
 
-Radio waves travel in all directions and do not need line of sight. They are grouped by frequency: high frequency (HF) carries far by bouncing off the ionosphere, very high frequency (VHF) is used for FM (Frequency Modulation) radio and two-way radios, and ultra high frequency (UHF) is used for television and mobile phones. Infrared uses invisible light over a very short distance with line of sight, as in a TV remote control. Bluetooth uses low-power radio waves to link devices within about 10 metres, such as a phone and a wireless headset. Cellular (mobile) networks, such as Safaricom's, divide an area into cells, each served by a base station (mast); a call or data session is handed from one cell to the next as the user moves. Wireless media allow mobility and reach places where cables are hard to lay, but they are less secure, can suffer interference from weather and other signals, and are often slower than fibre. When choosing a medium, consider cost, data transfer speed (bandwidth), the distance to be covered, ease of installation, resistance to interference (attenuation and noise) and security.
+Radio waves travel in all directions and do not need line of sight.
+They are grouped by frequency:
+- High frequency (HF) carries far by bouncing off the ionosphere.
+- Very high frequency (VHF) is used for FM (Frequency Modulation) radio and two-way radios.
+- Ultra high frequency (UHF) is used for television and mobile phones.
+Infrared uses invisible light over a very short distance with line of sight, as in a TV remote control. Bluetooth uses low-power radio waves to link devices within about 10 metres, such as a phone and a wireless headset.
+Cellular (mobile) networks, such as Safaricom's, divide an area into cells, each served by a base station (mast); a call or data session is handed from one cell to the next as the user moves.
+Wireless media allow mobility and reach places where cables are hard to lay, but they are less secure, can suffer interference from weather and other signals, and are often slower than fibre.
+When choosing a medium, consider:
+- Cost.
+- Data transfer speed (bandwidth).
+- The distance to be covered.
+- Ease of installation.
+- Resistance to interference (attenuation and noise).
+- Security.
 
 ### 📝 In the exam
 
-KCSE often asks: state two advantages of fibre optic over coaxial cable (higher bandwidth, immune to electromagnetic interference, lower attenuation over long distances, more secure, lighter); name the parts of a fibre optic cable and give their functions; differentiate between UTP and STP; explain why microwave needs relay stations (line of sight and the curvature of the earth); explain the terms uplink, downlink and transponder; and list factors to consider when choosing a transmission medium. Remember: cladding reflects light back into the core; crosstalk is reduced by twisting the wires; geostationary satellites are about 36,000 km above the equator; and bounded means guided, unbounded means wireless.
+KCSE often asks:
+- State two advantages of fibre optic over coaxial cable (higher bandwidth, immune to electromagnetic interference, lower attenuation over long distances, more secure, lighter).
+- Name the parts of a fibre optic cable and give their functions.
+- Differentiate between UTP and STP.
+- Explain why microwave needs relay stations (line of sight and the curvature of the earth).
+- Explain the terms uplink, downlink and transponder.
+- List factors to consider when choosing a transmission medium.
+Remember:
+- Cladding reflects light back into the core.
+- Crosstalk is reduced by twisting the wires.
+- Geostationary satellites are about 36,000 km above the equator.
+- Bounded means guided, unbounded means wireless.
 
 ## Listen
 

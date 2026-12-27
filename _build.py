@@ -118,6 +118,12 @@ def parse_task(where, kind, lines):
     return {"type": kind}
 
 
+def card_text(lines):
+    """A card is one paragraph, unless it has '- ' lines: then every line stays separate, for a list."""
+    lines = [l.strip() for l in lines if l.strip()]
+    return ("\n" if any(l.startswith("- ") for l in lines) else " ").join(lines)
+
+
 def parse_module(path):
     where = path.relative_to(ROOT).as_posix()
     meta, body = front_matter(where, path.read_text(encoding="utf-8"))
@@ -136,7 +142,7 @@ def parse_module(path):
     read = []
     for heading, lines in sections(parts["read"][1], 3)[1:]:
         icon, _, title = heading.partition(" ")
-        read.append({"icon": icon, "title": title.strip(), "text": " ".join(l.strip() for l in lines if l.strip())})
+        read.append({"icon": icon, "title": title.strip(), "text": card_text(lines)})
 
     title, mlines = parts["mission"]
     intro, *task_secs = sections(mlines, 3)
@@ -341,6 +347,24 @@ def page(title, desc, path, body, ld):
 </html>
 """
 
+def card_html(text):
+    """A card's text as HTML: '- ' lines become a list, with the term before a colon in bold. Same rule as cardHtml() in app.js."""
+    if "\n" not in text:
+        return "".join(f"<p>{H(p)}</p>" for p in paragraphs(text))
+    out, items = [], []
+    for line in text.split("\n") + [None]:
+        if line and line.startswith("- "):
+            m = re.match(r"([^:(]{1,50}(?:\([^)]*\))?):(?= )", line[2:])
+            items.append(f"<li><b>{H(m[1])}:</b>{H(line[2 + m.end():])}</li>" if m else f"<li>{H(line[2:])}</li>")
+            continue
+        if items:
+            out.append("<ul>" + "".join(items) + "</ul>")
+            items = []
+        if line:
+            out.append(f"<p>{H(line)}</p>")
+    return "".join(out)
+
+
 def paragraphs(text):
     """Split a long card into short paragraphs of whole sentences. Same rule as paragraphs() in app.js."""
     if len(text) <= 420:
@@ -363,9 +387,9 @@ def lesson_page(m, prev_m, next_m):
     t = track_by_id[m["track"]]
     path = f"/learn/{lesson_slug(m)}"
     title = f"{m['name']} ({m['code']}) · {t['name']}, {GRADE.get(t['id'], '')} · {SITE_NAME}"
-    first = m["read"][0]["text"] if m["read"] else m["part"]
+    first = re.sub(r"\n(?:- )?", " ", m["read"][0]["text"]) if m["read"] else m["part"]
     desc = (f"{m['part']}. {first}")[:155].rsplit(" ", 1)[0] + "…" if len(f"{m['part']}. {first}") > 155 else f"{m['part']}. {first}"
-    cards = "\n".join(f'<section class="lp-card"><h2><span aria-hidden="true">{H(c["icon"])}</span> {H(c["title"])}</h2>{"".join(f"<p>{H(p)}</p>" for p in paragraphs(c["text"]))}</section>' for c in m["read"])
+    cards = "\n".join(f'<section class="lp-card"><h2><span aria-hidden="true">{H(c["icon"])}</span> {H(c["title"])}</h2>{card_html(c["text"])}</section>' for c in m["read"])
     points = "".join(f"<li>{H(x)}</li>" for x in m["listen"])
     steps = "".join(f"<li>{H(x)}</li>" for x in m["mission"]["steps"])
     nav = " ".join(x for x in [
@@ -489,7 +513,7 @@ def review_track(t):
     tm = [m for m in MODULES if m["track"] == t["id"]]
     mods = []
     for m in tm:
-        cards = "".join(f'<section class="rv-item"><h4>{H(c["icon"])} {H(c["title"])} <span class="rv-tag">Card {i + 1}</span></h4><p>{H(c["text"])}</p>{vote(m["id"] + ":card" + str(i))}</section>' for i, c in enumerate(m["read"]))
+        cards = "".join(f'<section class="rv-item"><h4>{H(c["icon"])} {H(c["title"])} <span class="rv-tag">Card {i + 1}</span></h4>{card_html(c["text"])}{vote(m["id"] + ":card" + str(i))}</section>' for i, c in enumerate(m["read"]))
         tasks = "".join(f'<section class="rv-item"><h4>Task {i + 1}: {H(tk.get("type"))}</h4>{task_html(tk)}{vote(m["id"] + ":task" + str(i))}</section>' for i, tk in enumerate(m["mission"].get("tasks", [])))
         quiz = "".join(
             f'<section class="rv-item"><h4>Q{i + 1}. {H(q["q"])}</h4><ul class="rv-opts">' + "".join(

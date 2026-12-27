@@ -78,6 +78,7 @@ and `primary/D2-mouse-keyboard.md` for full examples.
 - English only: no Kiswahili or Sheng words. Practical Kenyan examples. No pop culture.
 - KSh, not other currencies.
 - Use well-known, neutral example websites, such as wikipedia.org, google.com or ecitizen.go.ke.
+- For a card with several items, write each on its own `- ` line. `- Hub: connects computers…` shows the term in bold.
 - Say "https", not only "padlock": Chrome no longer shows a padlock.
 - Each quiz question in a module should test something different. To replace one, keep its position: saved votes use it.
 - Technical facts are checked before release, especially C6, C9 and C10.

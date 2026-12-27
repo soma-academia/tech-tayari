@@ -18,27 +18,70 @@ explainer:
 
 ### 🧑‍💻 Building systems and software
 
-A computer operator enters data, operates and monitors computers and peripherals, keeps a log of activities and does basic troubleshooting. A programmer writes, tests, debugs, documents and maintains programs. A systems analyst studies the current system, identifies problems, recommends and designs a new system, and writes specifications for programmers. A chief programmer leads the programming team, assigns tasks and makes sure programs meet standards. A software engineer designs, develops and tests system and application software. A computer engineer designs, develops and maintains computer hardware and its components.
+- Computer operator: enters data, operates and monitors computers and peripherals, keeps a log of activities and does basic troubleshooting.
+- Programmer: writes, tests, debugs, documents and maintains programs.
+- Systems analyst: studies the current system, identifies problems, recommends and designs a new system, and writes specifications for programmers.
+- Chief programmer: leads the programming team, assigns tasks and makes sure programs meet standards.
+- Software engineer: designs, develops and tests system and application software.
+- Computer engineer: designs, develops and maintains computer hardware and its components.
 
 ### 🌐 Data, networks and the web
 
-A database administrator (DBA) designs and maintains the organisation's databases, controls who can access them, keeps data secure and accurate, and makes backups and restores data after a failure. A network administrator sets up and configures the network, monitors its performance, solves network problems and keeps it secure. A web administrator, or webmaster, develops, tests and updates the organisation's website, monitors traffic and responds to users' queries. A web designer plans and creates the layout and look of web pages. A graphic designer creates images, logos, adverts and other visual material.
+- Database administrator (DBA): designs and maintains the organisation's databases, controls who can access them, keeps data secure and accurate, and makes backups and restores data after a failure.
+- Network administrator: sets up and configures the network, monitors its performance, solves network problems and keeps it secure.
+- Web administrator, or webmaster: develops, tests and updates the organisation's website, monitors traffic and responds to users' queries.
+- Web designer: plans and creates the layout and look of web pages.
+- Graphic designer: creates images, logos, adverts and other visual material.
 
 ### 🛠️ Support, management and business
 
-A computer technician assembles, installs, repairs, upgrades and troubleshoots hardware and software. An ICT (Information and Communication Technology) trainer or teacher teaches ICT skills, prepares learning materials and assesses learners. An information systems manager plans and controls the ICT department and makes sure the organisation's information needs are met. A data processing manager supervises the data processing section and its staff so that data is processed accurately and on time. A computer sales representative sells hardware and software and advises customers on what to buy. An ICT entrepreneur runs an ICT business, such as a cyber café or a software firm, while an ICT consultant gives expert advice to organisations for a fee.
+- Computer technician: assembles, installs, repairs, upgrades and troubleshoots hardware and software.
+- ICT (Information and Communication Technology) trainer or teacher: teaches ICT skills, prepares learning materials and assesses learners.
+- Information systems manager: plans and controls the ICT department and makes sure the organisation's information needs are met.
+- Data processing manager: supervises the data processing section and its staff so that data is processed accurately and on time.
+- Computer sales representative: sells hardware and software and advises customers on what to buy.
+- ICT entrepreneur: runs an ICT business, such as a cyber café or a software firm.
+- ICT consultant: gives expert advice to organisations for a fee.
 
 ### ☁️ Cloud computing jobs
 
-Cloud computing provides storage, software and computing power over the internet, as in Google Drive, Microsoft 365 or Amazon Web Services, instead of on the user's own computers. Cloud jobs include cloud engineer or architect (designs and builds cloud systems), cloud administrator (sets up and manages cloud services and user accounts) and cloud security specialist (protects data held in the cloud). Skills expected of a cloud worker: networking knowledge; data security, such as encryption and access control; operating systems, especially Linux; virtualisation (running many virtual computers on one physical server); database management; programming or scripting to automate tasks; and good problem-solving and communication skills to support customers.
+Cloud computing provides storage, software and computing power over the internet, as in Google Drive, Microsoft 365 or Amazon Web Services, instead of on the user's own computers.
+Cloud jobs include:
+- Cloud engineer or architect (designs and builds cloud systems).
+- Cloud administrator (sets up and manages cloud services and user accounts).
+- Cloud security specialist (protects data held in the cloud).
+Skills expected of a cloud worker:
+- Networking knowledge.
+- Data security, such as encryption and access control.
+- Operating systems, especially Linux.
+- Virtualisation (running many virtual computers on one physical server).
+- Database management.
+- Programming or scripting to automate tasks.
+- Good problem-solving and communication skills to support customers.
 
 ### 🎓 Further education and choosing a course
 
-After KCSE you can study ICT at public and private universities (degrees), national polytechnics and TVET (Technical and Vocational Education and Training) colleges (certificates and diplomas), or take professional certifications such as ICDL (International Certification of Digital Literacy), CCNA (Cisco Certified Network Associate) or vendor certificates from companies like Microsoft, Cisco and CompTIA. Government-sponsored places are allocated through KUCCPS (Kenya Universities and Colleges Central Placement Service). When choosing a course or institution, consider: accreditation (universities by the Commission for University Education, CUE, and TVET institutions by the TVET Authority, TVETA), entry requirements (your KCSE grade and subject cluster), cost of fees and upkeep, duration of the course, reputation of the institution, mode of study (full-time, part-time, evening or online), and your own interests and the job market.
+After KCSE you can study ICT at public and private universities (degrees), national polytechnics and TVET (Technical and Vocational Education and Training) colleges (certificates and diplomas), or take professional certifications such as ICDL (International Certification of Digital Literacy), CCNA (Cisco Certified Network Associate) or vendor certificates from companies like Microsoft, Cisco and CompTIA.
+Government-sponsored places are allocated through KUCCPS (Kenya Universities and Colleges Central Placement Service).
+When choosing a course or institution, consider:
+- Accreditation (universities by the Commission for University Education, CUE, and TVET institutions by the TVET Authority, TVETA).
+- Entry requirements (your KCSE grade and subject cluster).
+- Cost of fees and upkeep.
+- Duration of the course.
+- Reputation of the institution.
+- Mode of study (full-time, part-time, evening or online).
+- Your own interests and the job market.
 
 ### 📝 In the exam
 
-KCSE typically asks: "State three duties of a database administrator", "Differentiate between a programmer and a systems analyst", "Name the ICT career responsible for maintaining a website", "State three factors to consider when choosing an institution for further training in ICT" or "State three skills expected of a person working for a cloud services company". Remember the key differences: the systems analyst designs the system, the programmer codes it, the computer operator runs it, the technician repairs it. A computer engineer works on hardware, a software engineer on software. Give duties as action phrases, such as "backing up the database", and give at least as many points as the question asks.
+KCSE typically asks:
+- "State three duties of a database administrator"
+- "Differentiate between a programmer and a systems analyst"
+- "Name the ICT career responsible for maintaining a website"
+- "State three factors to consider when choosing an institution for further training in ICT"
+- "State three skills expected of a person working for a cloud services company"
+Remember the key differences: the systems analyst designs the system, the programmer codes it, the computer operator runs it, the technician repairs it. A computer engineer works on hardware, a software engineer on software.
+Give duties as action phrases, such as "backing up the database", and give at least as many points as the question asks.
 
 ## Listen
 

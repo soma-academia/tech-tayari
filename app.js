@@ -410,7 +410,7 @@ const PAGES = {
     <ul>
       <li>Short lessons you can read, listen to and try out, followed by a quiz that explains mistakes.</li>
       <li>Free, with no ads. It works offline once opened, and no account is needed.</li>
-      <li>Written with practical Kenyan examples. Technical content is reviewed by a network-security engineer.</li>
+      <li>Designed to help learners understand the technology around them and use it safely and confidently, with everyday Kenyan examples.</li>
       <li>Mapped, as our own best effort, to the CBE digital-literacy strands, pending confirmation by teachers.</li>
     </ul>
     <h2>What it is not</h2>
@@ -1086,6 +1086,16 @@ function paragraphs(text){
   return out;
 }
 
+// A card's text as HTML: "- " lines become a list, with the term before a colon in bold. Same rule as card_html() in _build.py.
+function cardHtml(text){
+  if (!String(text).includes("\n")) return paragraphs(text).map(p => `<p>${esc(p)}</p>`).join("");
+  return text.split("\n").map(line => {
+    if (!line.startsWith("- ")) return `<p>${esc(line)}</p>`;
+    const m = /^([^:(]{1,50}(?:\([^)]*\))?):(?= )/.exec(line.slice(2));
+    return m ? `<li><b>${esc(m[1])}:</b>${esc(line.slice(2 + m[0].length))}</li>` : `<li>${esc(line.slice(2))}</li>`;
+  }).join("").replace(/(?:<li>.*?<\/li>)+/g, "<ul>$&</ul>");
+}
+
 function stepRead(m, s, el){
   let idx = 0;
   const draw = () => {
@@ -1093,7 +1103,7 @@ function stepRead(m, s, el){
     el.innerHTML = `
       <div class="readcard">
         <div class="rc-head"><span class="rc-ic" aria-hidden="true">${esc(c.icon)}</span><h3>${esc(c.title)}</h3></div>
-        ${paragraphs(c.text).map(p => `<p>${esc(p)}</p>`).join("")}
+        ${cardHtml(c.text)}
       </div>
       <div class="stepFoot">
         <div class="dots" role="img" aria-label="Card ${idx + 1} of ${m.read.length}">${m.read.map((_, i) => `<i class="${i <= idx ? "on" : ""}"></i>`).join("")}</div>
@@ -1106,7 +1116,7 @@ function stepRead(m, s, el){
     `;
 
     const say = document.getElementById("say");
-    if (say) say.onclick = () => speak([c.title + ". " + c.text]);
+    if (say) say.onclick = () => speak([c.title + ". " + c.text.replace(/\n(- )?/g, " ")]);
     const pv = document.getElementById("prev");
     if (pv) pv.onclick = () => { stopSpeech(); idx--; draw(); };
     document.getElementById("nx").onclick = () => {

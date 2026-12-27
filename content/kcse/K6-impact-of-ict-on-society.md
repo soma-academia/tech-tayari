@@ -18,23 +18,52 @@ explainer:
 
 ### 💼 Effects on employment
 
-ICT (Information and Communication Technology) affects employment in three ways. Job creation: new jobs appear, such as programmer, network administrator, web designer and computer technician. Job replacement: some jobs disappear and are taken over by people with ICT skills or by computerised machines, so workers who do not retrain may lose their jobs (for example, a manual filing clerk). Job displacement: a worker is moved to a different job or department, usually after retraining, instead of being laid off. Automated production, where computer-controlled machines and robots do repetitive work in factories, raises output and quality and lowers costs, but reduces the need for unskilled labour.
+ICT (Information and Communication Technology) affects employment in three ways.
+- Job creation: new jobs appear, such as programmer, network administrator, web designer and computer technician.
+- Job replacement: some jobs disappear and are taken over by people with ICT skills or by computerised machines, so workers who do not retrain may lose their jobs (for example, a manual filing clerk).
+- Job displacement: a worker is moved to a different job or department, usually after retraining, instead of being laid off.
+Automated production, where computer-controlled machines and robots do repetitive work in factories, raises output and quality and lowers costs, but reduces the need for unskilled labour.
 
 ### 🩺 Workers' health and ergonomics
 
-Long hours at a computer can cause repetitive strain injury (RSI), pain in the wrists, fingers and arms from repeated typing and mouse use; eye strain and headaches from glare and staring at the screen; back and neck problems from poor posture and badly designed furniture; and stress, including computer phobia (fear of using computers) and information overload. Older monitors were also said to give off low-level radiation. Ergonomics is the design of the working environment to suit the user: adjustable chairs with back support, the screen at eye level, anti-glare filters, wrist rests, good lighting and ventilation, and regular breaks.
+Long hours at a computer can cause:
+- Repetitive strain injury (RSI), pain in the wrists, fingers and arms from repeated typing and mouse use.
+- Eye strain and headaches from glare and staring at the screen.
+- Back and neck problems from poor posture and badly designed furniture.
+- Stress, including computer phobia (fear of using computers) and information overload.
+Older monitors were also said to give off low-level radiation.
+Ergonomics is the design of the working environment to suit the user:
+- Adjustable chairs with back support.
+- The screen at eye level.
+- Anti-glare filters.
+- Wrist rests.
+- Good lighting and ventilation.
+- Regular breaks.
 
 ### 🌍 Environment and culture
 
-ICT uses a lot of electricity, and old computers, phones and batteries become e-waste that contains harmful substances such as lead and mercury; burning or dumping it pollutes soil, water and air, so it should be recycled through licensed e-waste handlers. On culture, ICT brings moral issues such as easy access to pornography and violent content, flaming (sending rude or abusive messages online), computer crime (hacking, fraud, piracy, cyberbullying) and erosion of culture, as young people adopt foreign values and languages from the internet. In Kenya, the Computer Misuse and Cybercrimes Act (2018) makes offences such as unauthorised access and cyber harassment punishable, and the Data Protection Act (2019) protects people's personal data.
+ICT uses a lot of electricity, and old computers, phones and batteries become e-waste that contains harmful substances such as lead and mercury; burning or dumping it pollutes soil, water and air, so it should be recycled through licensed e-waste handlers.
+On culture, ICT brings moral issues such as easy access to pornography and violent content, flaming (sending rude or abusive messages online), computer crime (hacking, fraud, piracy, cyberbullying) and erosion of culture, as young people adopt foreign values and languages from the internet.
+In Kenya, the Computer Misuse and Cybercrimes Act (2018) makes offences such as unauthorised access and cyber harassment punishable, and the Data Protection Act (2019) protects people's personal data.
 
 ### 🚀 Breakthroughs and future trends
 
-ICT has brought breakthroughs in health care, such as expert systems that help diagnose illness and telemedicine, where a doctor treats or advises a patient far away through ICT, and in communication, through email, mobile phones, video calls and mobile money like M-Pesa. Computer systems keep evolving: hardware becomes smaller, faster and cheaper, and software more powerful and easier to use. Future trends centre on artificial intelligence (AI), which includes expert systems, natural language processing (computers understanding ordinary human language), voice recognition, robotics and artificial neural networks (systems that learn in a way modelled on the human brain). The internet, often called the information superhighway, links all of this together.
+ICT has brought breakthroughs in health care, such as expert systems that help diagnose illness and telemedicine, where a doctor treats or advises a patient far away through ICT, and in communication, through email, mobile phones, video calls and mobile money like M-Pesa.
+Computer systems keep evolving: hardware becomes smaller, faster and cheaper, and software more powerful and easier to use.
+Future trends centre on artificial intelligence (AI), which includes expert systems, natural language processing (computers understanding ordinary human language), voice recognition, robotics and artificial neural networks (systems that learn in a way modelled on the human brain).
+The internet, often called the information superhighway, links all of this together.
 
 ### 📝 In the exam
 
-KCSE usually asks you to state, explain or describe: "State three ways ICT has affected employment", "Explain two health problems associated with computer use and how to prevent them", "Define flaming", "Explain two effects of ICT on the environment", "Describe two areas of artificial intelligence" or "Differentiate between job replacement and job displacement". Remember: creation is new jobs, replacement is jobs lost to ICT skills or machines, displacement is moving a worker elsewhere. Pair each health problem with its cause and a prevention. Give an example with each point, because explanations earn more marks than single words.
+KCSE usually asks you to state, explain or describe:
+- "State three ways ICT has affected employment"
+- "Explain two health problems associated with computer use and how to prevent them"
+- "Define flaming"
+- "Explain two effects of ICT on the environment"
+- "Describe two areas of artificial intelligence"
+- "Differentiate between job replacement and job displacement"
+Remember: creation is new jobs, replacement is jobs lost to ICT skills or machines, displacement is moving a worker elsewhere. Pair each health problem with its cause and a prevention.
+Give an example with each point, because explanations earn more marks than single words.
 
 ## Listen
 

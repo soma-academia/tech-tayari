@@ -18,23 +18,41 @@ explainer:
 
 ### 🏦 Financial systems
 
-Businesses use accounting packages to record sales, purchases, invoices and ledgers, and payroll systems to calculate each worker's gross pay, deductions such as PAYE (Pay As You Earn) and NSSF (National Social Security Fund), and net pay, then print payslips. Banks use ICT (Information and Communication Technology) everywhere: automated teller machines (ATMs) let customers withdraw cash and check balances at any time using a card and PIN (Personal Identification Number); cheque clearing uses magnetic ink character recognition (MICR) to read the cheque number, bank code and account number printed in magnetic ink quickly and accurately (do not confuse it with OMR, optical mark recognition, which reads pencil marks on forms such as multiple-choice answer sheets); and internet and mobile banking let customers transfer money and pay bills without visiting a branch. M-Pesa is a form of electronic funds transfer (EFT): money moves from one account to another electronically, with no cash or cheque changing hands.
+Businesses use accounting packages to record sales, purchases, invoices and ledgers, and payroll systems to calculate each worker's gross pay, deductions such as PAYE (Pay As You Earn) and NSSF (National Social Security Fund), and net pay, then print payslips.
+Banks use ICT (Information and Communication Technology) everywhere:
+- Automated teller machines (ATMs) let customers withdraw cash and check balances at any time using a card and PIN (Personal Identification Number).
+- Cheque clearing uses magnetic ink character recognition (MICR) to read the cheque number, bank code and account number printed in magnetic ink quickly and accurately (do not confuse it with OMR, optical mark recognition, which reads pencil marks on forms such as multiple-choice answer sheets).
+- Internet and mobile banking let customers transfer money and pay bills without visiting a branch.
+M-Pesa is a form of electronic funds transfer (EFT): money moves from one account to another electronically, with no cash or cheque changing hands.
 
 ### 🛒 Retail systems
 
-Supermarkets use point-of-sale (POS) terminals at the till. A barcode reader scans the product's barcode, and the computer looks up the item's name and price in the stock file, prints an itemised receipt and reduces the stock level. This gives automatic stock control: when an item falls below its reorder level, the system flags it or orders more from the supplier. Customers can pay by electronic funds transfer at point of sale (EFTPOS), using a debit card or mobile money, so the amount is moved straight from the customer's account to the shop's account.
+Supermarkets use point-of-sale (POS) terminals at the till. A barcode reader scans the product's barcode, and the computer looks up the item's name and price in the stock file, prints an itemised receipt and reduces the stock level.
+This gives automatic stock control: when an item falls below its reorder level, the system flags it or orders more from the supplier.
+Customers can pay by electronic funds transfer at point of sale (EFTPOS), using a debit card or mobile money, so the amount is moved straight from the customer's account to the shop's account.
 
 ### ✈️ Reservation systems
 
-Reservation systems let customers book seats or rooms in advance from a central computer, for airlines (such as Kenya Airways), hotels, long-distance buses and the SGR (Standard Gauge Railway) train. They are real-time, online systems: an agent or a customer on the internet checks availability, books, and pays, and the central database is updated immediately. To avoid double booking, the system locks a seat or room while one transaction is being processed, so no other terminal can book it at the same moment, and once sold it is shown as unavailable to everyone.
+Reservation systems let customers book seats or rooms in advance from a central computer, for airlines (such as Kenya Airways), hotels, long-distance buses and the SGR (Standard Gauge Railway) train.
+They are real-time, online systems: an agent or a customer on the internet checks availability, books, and pays, and the central database is updated immediately.
+To avoid double booking, the system locks a seat or room while one transaction is being processed, so no other terminal can book it at the same moment, and once sold it is shown as unavailable to everyone.
 
 ### 🎓 Education
 
-Computer-aided instruction (CAI) uses the computer to teach: it presents lessons, drill-and-practice exercises and tests, and marks them, taking some of the teacher's role. Computer-aided learning (CAL) uses the computer as a resource that learners explore for themselves, such as encyclopaedias and tutorials. E-learning delivers lessons over the internet, so learners can study at a distance and at their own pace. Computer-based simulation models real situations, such as a science experiment or a flight, so learners can practise safely and cheaply.
+- Computer-aided instruction (CAI): uses the computer to teach: it presents lessons, drill-and-practice exercises and tests, and marks them, taking some of the teacher's role.
+- Computer-aided learning (CAL): uses the computer as a resource that learners explore for themselves, such as encyclopaedias and tutorials.
+- E-learning: delivers lessons over the internet, so learners can study at a distance and at their own pace.
+- Computer-based simulation: models real situations, such as a science experiment or a flight, so learners can practise safely and cheaply.
 
 ### 📝 In the exam
 
-KCSE often asks: "Explain two ways ICT is used in the banking industry", "Describe how a POS terminal helps in stock control", "Explain how a reservation system prevents double booking", or "Differentiate between CAI and CAL". Each point should name the system and say what it does, for example "ATMs allow customers to withdraw cash at any time without queueing in a banking hall". For communication, remember fax (sends a scanned copy of a document over telephone lines), email, radio and TV broadcasting, video conferencing (people in different places meet using cameras, microphones and screens over a network) and telecommuting (working from home using a computer linked to the office network).
+KCSE often asks:
+- "Explain two ways ICT is used in the banking industry"
+- "Describe how a POS terminal helps in stock control"
+- "Explain how a reservation system prevents double booking"
+- "Differentiate between CAI and CAL"
+Each point should name the system and say what it does, for example "ATMs allow customers to withdraw cash at any time without queueing in a banking hall".
+For communication, remember fax (sends a scanned copy of a document over telephone lines), email, radio and TV broadcasting, video conferencing (people in different places meet using cameras, microphones and screens over a network) and telecommuting (working from home using a computer linked to the office network).
 
 ## Listen
 
