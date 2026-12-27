@@ -5,6 +5,7 @@ code: C5
 name: Speed & Lag
 part: Smooth vs Slow
 cbe: nice
+extra: yes
 strand:
 video:
 video_title:

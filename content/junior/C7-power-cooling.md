@@ -3,8 +3,9 @@ id: j-power
 track: junior
 code: C7
 name: Power & Cooling
-part: Energy and Heat
+part: Energy and heat, from laptops to AI
 cbe: nice
+extra: ai
 strand:
 video:
 video_title:
@@ -35,6 +36,10 @@ A thin layer of thermal paste between a chip and its cooler helps heat flow into
 
 Cool air should enter the front and hot air leave the back and top (hot air rises). Dust blocks airflow, so keeping vents clean keeps a computer cool — important in dusty conditions.
 
+### 🏢 Keeping AI cool
+
+AI runs in data centres: buildings full of computers. Their GPUs work hard day and night, so they use a lot of electricity and make a lot of heat. The rules are the same as in your computer: enough power, good airflow and strong cooling. Many AI data centres also carry heat away with liquid, because liquid moves heat better than air.
+
 ## Listen
 
 - The power supply converts mains electricity to what the parts need.
@@ -44,6 +49,7 @@ Cool air should enter the front and hot air leave the back and top (hot air rise
 - Thermal paste helps heat flow from the chip into the cooler.
 - Fans or liquid then carry the heat away.
 - Cool air in the front, hot air out the back. Dust blocks airflow, so clean the vents.
+- AI data centres follow the same rules, but need far more power and cooling.
 
 ## Mission: Heat check
 

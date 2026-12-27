@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 TASK_TYPES = {"pick", "sort", "text", "typing", "paste", "flags", "order"}
 # Animated explainers available in explainers.js (keep in sync with its SCENES + "bits")
-EXPLAINERS = {"input-process-output", "memory", "network-path", "dns-lookup", "bits", "logic-gates", "logic-circuit", "decision-tree", "next-word"}
+EXPLAINERS = {"input-process-output", "memory", "network-path", "gpu-parallel", "dns-lookup", "bits", "logic-gates", "logic-circuit", "decision-tree", "next-word"}
 errors = []
 
 
@@ -174,6 +174,8 @@ def parse_module(path):
         "cbe": meta.get("cbe"),
         "strandRef": meta.get("strand") or None,
         "explainer": meta.get("explainer", ""),
+        # An optional extra: not counted in its track. "extra: <track id>" also lists it on that track's page
+        **({"extra": meta["extra"]} if meta.get("extra") else {}),
     }
 
 
@@ -226,6 +228,8 @@ for m in MODULES:
         fail(m["id"], "video must be an 11-character YouTube id (the part after watch?v=)")
     if m["cbe"] not in ("strand", "nice"):
         fail(m["id"], "cbe must be 'strand' or 'nice'")
+    if m.get("extra") and m["extra"] not in ("yes", *track_ids):
+        fail(m["id"], "extra must be 'yes' or a track id")
     if len(m["quiz"]) < course["questionsPerQuiz"]:
         fail(m["id"], f"needs at least {course['questionsPerQuiz']} quiz questions")
     for q in m["quiz"]:
@@ -302,6 +306,8 @@ def tag_of(m):
     """The syllabus tag shown on lesson and review pages."""
     if m["track"] == "kcse":
         return "KCSE 451 syllabus"
+    if m.get("extra"):
+        return "Optional extra"
     return "CBE strand" if m["cbe"] == "strand" else "Going further"
 
 def jsonld(obj):
@@ -423,7 +429,7 @@ def learn_index():
     blocks, courses = [], []
     for t in PUBLIC_TRACKS:
         tm = [m for m in MODULES if m["track"] == t["id"]]
-        items = "".join(f'<li><a href="/learn/{lesson_slug(m)}"><b>{H(m["code"])}</b> {H(m["name"])}</a> <span class="hint">{H(m["part"])}</span></li>' for m in tm)
+        items = "".join(f'<li><a href="/learn/{lesson_slug(m)}"><b>{H(m["code"])}</b> {H(m["name"])}</a> <span class="hint">{H(m["part"])}{" · optional extra" if m.get("extra") else ""}</span></li>' for m in sorted(tm, key=lambda m: bool(m.get("extra"))))
         blocks.append(f'<section class="lp-card" id="{H(t["id"])}"><h2>{H(t["name"])} <span class="hint">{H(t["level"])}</span></h2><p>{H(t["blurb"])}</p><ul class="lp-list">{items}</ul></section>')
         courses.append({"@type": "Course", "name": f"{t['name']} ({t['level']})", "description": t["blurb"],
                         "url": f"{SITE_URL}/learn/#{t['id']}", "inLanguage": "en-KE", "isAccessibleForFree": True,
@@ -440,6 +446,7 @@ def learn_index():
 wanted = set()
 for t in PUBLIC_TRACKS:
     tm = [m for m in MODULES if m["track"] == t["id"]]
+    tm = [m for m in tm if not m.get("extra")] + [m for m in tm if m.get("extra")]   # extras come last
     for i, m in enumerate(tm):
         path, html_text = lesson_page(m, tm[i - 1] if i else None, tm[i + 1] if i + 1 < len(tm) else None)
         f = LEARN / (path.rsplit("/", 1)[1] + ".html")

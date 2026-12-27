@@ -9,8 +9,9 @@
 const C = window.COURSE, MODS = C.modules, TRACKS = C.tracks;
 // Unlisted tracks (e.g. KCSE) are not on the home page; they open at their own address, /<track id>
 const HOME_TRACKS = TRACKS.filter(t => !t.unlisted);
-// Modules counted in totals: listed tracks, plus an unlisted track once the learner has started it
-const countedMods = () => MODS.filter(m => HOME_TRACKS.some(t => t.id === m.track) || MODS.some(x => x.track === m.track && (ms(x.id).reached > 0 || ms(x.id).done)));
+// Modules counted in totals: listed tracks, plus an unlisted track or an optional extra once the learner has started it
+const begun = m => ms(m.id).reached > 0 || ms(m.id).done;
+const countedMods = () => MODS.filter(m => (!m.extra || begun(m)) && (HOME_TRACKS.some(t => t.id === m.track) || MODS.some(x => x.track === m.track && begun(x))));
 const isKcse = t => t && t.id === "kcse";
 const STEPS = ["read", "listen", "watch", "mission", "quiz"];
 const STEP_LABEL = { read: "READ", listen: "LISTEN", watch: "WATCH", mission: "MISSION", quiz: "QUIZ" };
@@ -31,7 +32,9 @@ let view = { name: "home" };
 let saveTimer = null;
 let currentKeyHandler = null;
 
-const modsForTrack = tid => MODS.filter(m => m.track === tid);
+// The track's main path. Optional extras (extra: in the front matter) are listed apart and never counted or required
+const modsForTrack = tid => MODS.filter(m => m.track === tid && !m.extra);
+const extrasForTrack = tid => MODS.filter(m => m.extra && (m.track === tid || m.extra === tid));
 const modIndexInTrack = (tid, id) => modsForTrack(tid).findIndex(m => m.id === id);
 function ms(id){ return PROG[id] || (PROG[id] = { reached: 0, best: 0, attempts: 0, mastery: "new", done: false }); }
 // Gentle unlock: every module can be opened and studied; only its quiz waits for the previous module
@@ -295,7 +298,7 @@ function hud(){
 
   // Progress shows for the track being studied only: an overall "1 of 51" on day one discourages
   const trackId = view.name === "track" ? view.t : view.name === "mod" ? (MODS.find(m => m.id === view.id) || {}).track : "";
-  const tm = trackId ? MODS.filter(m => m.track === trackId) : [];
+  const tm = trackId ? modsForTrack(trackId) : [];
   const done = tm.filter(m => ms(m.id).done).length;
   const isLocal = !!USER.isLocal;
   // [class, icon, text]; on phones only the icon shows (the text stays as a tooltip / screen-reader label)
@@ -333,7 +336,42 @@ function hud(){
 const isTyping = e => !!(e.target && e.target.closest && e.target.closest("input, textarea, select, [contenteditable]"));
 
 // Offline support (kept here rather than inline in index.html, so the content security policy can forbid inline scripts)
-if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").then(watchOffline).catch(() => setOffline("")));
+
+// "You can go offline now" is only said once the offline helper is running AND every file is really in its cache
+const OFFLINE_FILES = ["/", ...["styles", "icons", "content", "explainers", "app"].map(f => `/${f}.${f === "styles" ? "css" : "js"}`),
+                       "/fonts/nunito-latin.woff2", ...TRACKS.map(t => `/lessons/${t.id}.js`)];
+let offlineState = "";   // "" (unknown or not possible here), "saving" or "ready"
+const missingOffline = async () => {
+  const hits = await Promise.all(OFFLINE_FILES.map(f => caches.match(f)));
+  return OFFLINE_FILES.filter((_, i) => !hits[i]);
+};
+function offlineNote(){
+  return offlineState === "ready" ? `${ICON("check", 18)} <span><b>Saved on this device.</b> You can go offline now.</span>`
+    : offlineState === "saving" ? `${ICON("wifi", 18)} <span>Saving the lessons on this device. Stay online for a moment.</span>` : "";
+}
+function setOffline(state){
+  const saved = state === "ready" && offlineState === "saving";
+  offlineState = state;
+  const el = document.getElementById("offline-note");
+  if (el) { el.className = "offline-note " + state; el.innerHTML = offlineNote(); }
+  else if (saved) toast("Lessons saved. You can go offline now.");
+}
+async function watchOffline(){
+  if (!window.caches) return;
+  for (let i = 0; i < 40; i++) {
+    const reg = await navigator.serviceWorker.getRegistration();
+    const missing = await missingOffline();
+    if (reg && reg.active && reg.active.state === "activated") {
+      if (!missing.length) return setOffline("ready");
+      if (navigator.onLine) await Promise.all(missing.map(f => fetch(f).catch(() => {})));   // the helper stores what it fetches
+    }
+    if (!navigator.onLine) return setOffline("");
+    setOffline("saving");
+    await new Promise(r => setTimeout(r, i < 10 ? 1000 : 5000));
+  }
+  setOffline("");
+}
 
 /* ---------- router ---------- */
 // Info pages and the (unlinked) insights page have their own addresses; everything else lives at "/"
@@ -775,7 +813,7 @@ function renderHome(){
     const list = modsForTrack(t.id);
     const done = list.filter(m => ms(m.id).done).length;
     const pct = Math.round((done / list.length) * 100);
-    const begun = list.some(m => ms(m.id).reached > 0 || ms(m.id).done);   // no "0%" on tracks nobody has opened
+    const open = list.some(begun);   // no "0%" on tracks nobody has opened
     return `<button class="card t-${t.id}" data-t="${t.id}">
       <div class="card-head">
         <div class="card-ic">${ICON(TRACK_ICON[t.id] || "book", 26)}</div>
@@ -785,7 +823,7 @@ function renderHome(){
         </div>
       </div>
       <p class="card-b">${esc(t.blurb)}</p>
-      ${begun ? `<div class="card-m">
+      ${open ? `<div class="card-m">
         <span>${done}/${list.length} modules completed</span>
         <span>${pct}%</span>
       </div>
@@ -812,6 +850,7 @@ function renderHome(){
       <h1>Welcome back${named ? `, <em>${esc(USER.display)}</em>` : ""}.</h1>
       <p>${resume ? "Pick up where you left off." : "Choose a track to keep learning."}</p>
       ${resume ? `<button class="btn teal resume" id="resume">▶ Continue: ${esc(resume.code)} · ${esc(resume.name)}</button>` : ""}
+      <p class="offline-note ${offlineState}" id="offline-note" role="status">${offlineNote()}</p>
     </section>
     ${finder}
     <h2 class="home-h2">Your tracks</h2>
@@ -827,6 +866,8 @@ function renderHome(){
         <li>${ICON("user", 18)} No account needed</li>
         <li>${ICON("book", 18)} Mapped to CBE</li>
       </ul>
+      <p class="data-note">All the lessons together use about 0.25 MB of data, less than one phone photo. Only the optional videos use more.</p>
+      <p class="offline-note ${offlineState}" id="offline-note" role="status">${offlineNote()}</p>
     </section>
     <h2 class="home-h2">Pick your grade</h2>
     ${gradePicker}
@@ -885,6 +926,7 @@ const MASTERY_BADGE = {
   mastered: `${ICON("star", 14)} Mastered`
 };
 
+let lastTrack = "";   // an extra can be opened from two track pages: Back returns to the one it was opened from
 function renderTrack(){
   const t = TRACKS.find(x => x.id === view.t) || TRACKS[0];
   loadTrack(t.id).catch(() => {});   // fetch this track's lessons now, so opening a module is instant
@@ -894,7 +936,8 @@ function renderTrack(){
   const next = list.find(m => !ms(m.id).done);
 
   const coreList = list.filter(m => m.cbe === "strand");
-  const enrichList = list.filter(m => m.cbe === "nice");
+  const enrichList = list.filter(m => m.cbe === "nice"), extras = extrasForTrack(t.id);
+  lastTrack = t.id;
 
   const renderModRow = (m) => {
     const lvl = masteryOf(m.id);
@@ -939,9 +982,14 @@ function renderTrack(){
       <a href="/?lesson=s-programming" data-lesson="s-programming">S8–S12 (programming)</a> and
       <a href="/?lesson=s11-datarep" data-lesson="s11-datarep">S13–S14 (number systems)</a>.
     </div>` : ""}
-    ${isKcse(t) ? renderGroup(coreList, `${ICON("book", 20)} Form 4 syllabus`, "These modules follow the Form 4 topics of the KCSE Computer Studies (451) syllabus.")
+    ${extras.some(m => m.track === t.id) ? renderGroup(list, `${ICON("book", 20)} Main lessons`,
+        `Take these ${list.length} in order. ${enrichList.map(m => m.code).join(" and ")} go beyond the official CBE strands, but they help with the rest.`)
+      : isKcse(t) ? renderGroup(coreList, `${ICON("book", 20)} Form 4 syllabus`, "These modules follow the Form 4 topics of the KCSE Computer Studies (451) syllabus.")
       : renderGroup(coreList, `${ICON("book", 20)} Core (CBE)`, "These modules map to official CBE digital-literacy strands.")}
-    ${renderGroup(enrichList, `${ICON("star", 20)} Going further`, "Enrichment modules — not required by CBE, but great to know.")}
+    ${extras.some(m => m.track === t.id) ? "" : renderGroup(enrichList, `${ICON("star", 20)} Going further`, "Enrichment modules — not required by CBE, but great to know.")}
+    ${renderGroup(extras, `${ICON("spark", 20)} ${t.id === "ai" ? "Optional: the chips behind AI" : "Optional extras"}`, t.id === "ai"
+      ? "Why chips made for games now run AI, and how they are powered and cooled. You can skip these."
+      : "You can skip these. The GPU and Power & Cooling lead into AI Basics, because the chips made for games now run AI.")}
 
     <div class="cbe-disclaimer">${isKcse(t) ? "ℹ️ Independent revision notes for the 8-4-4 KCSE Computer Studies syllabus. Not affiliated with or endorsed by KNEC."
       : "ℹ️ CBE tags are our best-effort mapping to the KICD curriculum and are pending teacher confirmation."}</div>
@@ -976,7 +1024,9 @@ const stepsFor = m => STEPS.filter(st => (st !== "watch" || hasWatch(m)) && (st 
 
 // The next lesson in the same track that isn't finished: first the ones after this, then any left earlier
 function nextLesson(m){
-  const list = modsForTrack(m.track), i = list.findIndex(x => x.id === m.id);
+  // After an extra that leads to another track: the other extras that lead there, then that track's own lessons
+  const list = MODS.some(t => t.track === m.extra) ? [...extrasForTrack(m.extra), ...modsForTrack(m.extra)] : modsForTrack(m.track);
+  const i = list.findIndex(x => x.id === m.id);
   return [...list.slice(i + 1), ...list.slice(0, i)].find(x => !ms(x.id).done) || null;
 }
 const LS_LAST = "somasmart.last_lesson";
@@ -1034,7 +1084,7 @@ function renderModule(){
     });
     return;
   }
-  const trackObj = TRACKS.find(t => t.id === m.track);
+  const trackObj = TRACKS.find(t => t.id === (m.extra === lastTrack ? lastTrack : m.track));
   const rail = stepsFor(m).map(st => {
     const i = STEPS.indexOf(st);
     const cls = st === view.step ? "now" : (i < s.reached || s.done) ? "done" : "";
@@ -1049,7 +1099,7 @@ function renderModule(){
     <section class="panel" id="stage"></section>
   `;
 
-  document.getElementById("bk").onclick = () => go({ name: "track", t: m.track });
+  document.getElementById("bk").onclick = () => go({ name: "track", t: trackObj ? trackObj.id : m.track });
   $app.querySelectorAll(".chip.done").forEach(b => b.onclick = () => go({ name: "mod", id: m.id, step: b.dataset.st }));
 
   ({ read: stepRead, listen: stepListen, watch: stepWatch, mission: stepMission, quiz: stepQuiz })[view.step](m, s, document.getElementById("stage"));

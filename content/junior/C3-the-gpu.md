@@ -3,12 +3,14 @@ id: j-gpu
 track: junior
 code: C3
 name: The GPU
-part: The Graphics Chip
+part: The chip behind games and AI
 cbe: nice
+extra: ai
 strand:
 video:
 video_title:
 video_channel:
+explainer: gpu-parallel
 ---
 
 # C3 · The GPU
@@ -33,7 +35,15 @@ Small programs called shaders add light, shadow and shine. Some GPUs do ray trac
 
 ### 🔍 Upscaling tricks
 
-Techniques like DLSS (Deep Learning Super Sampling) and FSR (FidelityFX Super Resolution) render a smaller image then cleverly enlarge it, giving more frames per second for less work. Beyond games, GPUs also speed up video editing and AI (Artificial Intelligence).
+Techniques like DLSS (Deep Learning Super Sampling) and FSR (FidelityFX Super Resolution) render a smaller image then cleverly enlarge it, giving more frames per second for less work. Beyond games, GPUs also speed up video editing.
+
+### 🧠 From pixels to AI
+
+Colouring millions of pixels means doing the same kind of small sum again and again. Training AI (Artificial Intelligence) is also a huge number of small sums, mostly multiplying and adding. In both jobs, thousands of the sums can be done at the same time. That is why a chip designed for graphics turned out to be so good at AI.
+
+### 🏢 Where the AI chips are
+
+The biggest AI systems are trained on thousands of GPUs and similar chips working together in large buildings called data centres. Most chatbots run there too. Your phone sends the question and shows the answer, so you don't need an expensive computer to use AI.
 
 ## Listen
 
@@ -43,7 +53,8 @@ Techniques like DLSS (Deep Learning Super Sampling) and FSR (FidelityFX Super Re
 - A GPU has thousands of tiny cores colouring pixels at the same time.
 - Doing many small jobs at once is what makes graphics fast.
 - Shaders add light and shadow; ray tracing follows real light — heavy work.
-- GPUs also speed up video editing and AI, not just games.
+- Training AI also needs millions of small sums, so chips built for graphics are good at AI too.
+- Most chatbots run in data centres, so a simple phone is enough to use them.
 
 ## Mission: Resolution test
 
@@ -97,12 +108,12 @@ Why: Ray tracing follows rays of light as they bounce off surfaces, which gives 
 - [ ] Lowering the screen's refresh rate to 30 Hz
 Why: The GPU draws each frame at a lower resolution, which is less work, then upscales it smartly so it still looks sharp.
 
-### Besides games, GPUs also speed up...
-- [x] Video editing and AI
-- [ ] Saving files to the disk
-- [ ] Charging the laptop battery
-- [ ] Connecting to Wi-Fi networks
-Why: Video editing and AI both need huge amounts of similar maths done at once, which is exactly what a GPU's parallel cores do well.
+### You ask a chatbot a question on a simple phone. Where is the answer usually worked out?
+- [x] On powerful chips in a data centre
+- [ ] On a large GPU inside the phone
+- [ ] In the mobile network mast nearby
+- [ ] On the phone's memory card
+Why: Most chatbots run on GPUs and similar chips in data centres; the phone only sends your question and shows the answer.
 
 ### Why are GPUs much better than CPUs at training AI models and processing 3D graphics?
 - [x] They have thousands of cores built for parallel maths

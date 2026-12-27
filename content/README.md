@@ -19,6 +19,8 @@ code: D1                    ← modules are ordered by this number
 name: Meet the Computer
 part: What's inside the box
 cbe: strand                 ← strand (official CBE) or nice (enrichment)
+extra: yes                  ← optional: leave this line out for a normal lesson. An extra isn't counted in the track;
+                              "extra: ai" also lists it on the AI Basics page
 strand: Grade 4–6 · Digital devices & their parts
 video:                      ← YouTube video id, or leave empty
 video_title:

@@ -7,7 +7,7 @@ A free, offline-first course in computers, the internet, AI and Computer Studies
 | Track | Grades | Modules |
 |---|---|---|
 | Digital Foundations | 4–6 | D1–D5 |
-| Computers & Networks | 7–9 | C1–C10 |
+| Computers & Networks | 7–9 | C1–C10 (C3, C5 and C7 are optional extras) |
 | AI Basics | 7–11 | A1–A6 |
 | Computer Studies I | 10 | S1–S12 |
 | Computer Studies II | 11 | S13–S23 |

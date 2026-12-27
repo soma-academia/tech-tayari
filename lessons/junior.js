@@ -338,7 +338,17 @@
    {
     "icon": "🔍",
     "title": "Upscaling tricks",
-    "text": "Techniques like DLSS (Deep Learning Super Sampling) and FSR (FidelityFX Super Resolution) render a smaller image then cleverly enlarge it, giving more frames per second for less work. Beyond games, GPUs also speed up video editing and AI (Artificial Intelligence)."
+    "text": "Techniques like DLSS (Deep Learning Super Sampling) and FSR (FidelityFX Super Resolution) render a smaller image then cleverly enlarge it, giving more frames per second for less work. Beyond games, GPUs also speed up video editing."
+   },
+   {
+    "icon": "🧠",
+    "title": "From pixels to AI",
+    "text": "Colouring millions of pixels means doing the same kind of small sum again and again. Training AI (Artificial Intelligence) is also a huge number of small sums, mostly multiplying and adding. In both jobs, thousands of the sums can be done at the same time. That is why a chip designed for graphics turned out to be so good at AI."
+   },
+   {
+    "icon": "🏢",
+    "title": "Where the AI chips are",
+    "text": "The biggest AI systems are trained on thousands of GPUs and similar chips working together in large buildings called data centres. Most chatbots run there too. Your phone sends the question and shows the answer, so you don't need an expensive computer to use AI."
    }
   ],
   "listen": [
@@ -348,7 +358,8 @@
    "A GPU has thousands of tiny cores colouring pixels at the same time.",
    "Doing many small jobs at once is what makes graphics fast.",
    "Shaders add light and shadow; ray tracing follows real light — heavy work.",
-   "GPUs also speed up video editing and AI, not just games."
+   "Training AI also needs millions of small sums, so chips built for graphics are good at AI too.",
+   "Most chatbots run in data centres, so a simple phone is enough to use them."
   ],
   "mission": {
    "title": "Resolution test",
@@ -427,15 +438,15 @@
     "why": "The GPU draws each frame at a lower resolution, which is less work, then upscales it smartly so it still looks sharp."
    },
    {
-    "q": "Besides games, GPUs also speed up...",
+    "q": "You ask a chatbot a question on a simple phone. Where is the answer usually worked out?",
     "options": [
-     "Video editing and AI",
-     "Saving files to the disk",
-     "Charging the laptop battery",
-     "Connecting to Wi-Fi networks"
+     "On powerful chips in a data centre",
+     "On a large GPU inside the phone",
+     "In the mobile network mast nearby",
+     "On the phone's memory card"
     ],
     "a": 0,
-    "why": "Video editing and AI both need huge amounts of similar maths done at once, which is exactly what a GPU's parallel cores do well."
+    "why": "Most chatbots run on GPUs and similar chips in data centres; the phone only sends your question and shows the answer."
    },
    {
     "q": "Why are GPUs much better than CPUs at training AI models and processing 3D graphics?",
@@ -1040,6 +1051,11 @@
     "icon": "🌬️",
     "title": "Airflow and dust",
     "text": "Cool air should enter the front and hot air leave the back and top (hot air rises). Dust blocks airflow, so keeping vents clean keeps a computer cool — important in dusty conditions."
+   },
+   {
+    "icon": "🏢",
+    "title": "Keeping AI cool",
+    "text": "AI runs in data centres: buildings full of computers. Their GPUs work hard day and night, so they use a lot of electricity and make a lot of heat. The rules are the same as in your computer: enough power, good airflow and strong cooling. Many AI data centres also carry heat away with liquid, because liquid moves heat better than air."
    }
   ],
   "listen": [
@@ -1049,7 +1065,8 @@
    "Too hot and they slow down to stay safe — that's thermal throttling.",
    "Thermal paste helps heat flow from the chip into the cooler.",
    "Fans or liquid then carry the heat away.",
-   "Cool air in the front, hot air out the back. Dust blocks airflow, so clean the vents."
+   "Cool air in the front, hot air out the back. Dust blocks airflow, so clean the vents.",
+   "AI data centres follow the same rules, but need far more power and cooling."
   ],
   "mission": {
    "title": "Heat check",

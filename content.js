@@ -22,7 +22,7 @@ window.COURSE = {
    "id": "junior",
    "name": "Computers & Networks",
    "level": "Grade 7–9 · ages 12–15",
-   "blurb": "Go deeper: inside the computer, how it runs fast, and how the whole internet connects."
+   "blurb": "Go deeper: inside the computer, how data is stored, and how the whole internet connects."
   },
   {
    "id": "ai",
@@ -212,7 +212,7 @@ window.COURSE = {
    "id": "j-gpu",
    "code": "C3",
    "name": "The GPU",
-   "part": "The Graphics Chip",
+   "part": "The chip behind games and AI",
    "video": {
     "id": "",
     "title": "",
@@ -220,13 +220,16 @@ window.COURSE = {
    },
    "cbe": "nice",
    "strandRef": null,
-   "explainer": "",
+   "explainer": "gpu-parallel",
+   "extra": "ai",
    "topics": [
     "Built from triangles",
     "Painting pixels",
     "Many small workers",
     "Shading and light",
-    "Upscaling tricks"
+    "Upscaling tricks",
+    "From pixels to AI",
+    "Where the AI chips are"
    ]
   },
   {
@@ -265,6 +268,7 @@ window.COURSE = {
    "cbe": "nice",
    "strandRef": null,
    "explainer": "",
+   "extra": "yes",
    "topics": [
     "Frames per second",
     "Two kinds of slow",
@@ -300,7 +304,7 @@ window.COURSE = {
    "id": "j-power",
    "code": "C7",
    "name": "Power & Cooling",
-   "part": "Energy and Heat",
+   "part": "Energy and heat, from laptops to AI",
    "video": {
     "id": "",
     "title": "",
@@ -309,12 +313,14 @@ window.COURSE = {
    "cbe": "nice",
    "strandRef": null,
    "explainer": "",
+   "extra": "ai",
    "topics": [
     "The power supply",
     "Watts and demand",
     "Work makes heat",
     "Thermal paste & coolers",
-    "Airflow and dust"
+    "Airflow and dust",
+    "Keeping AI cool"
    ]
   },
   {

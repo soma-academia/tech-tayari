@@ -62,6 +62,24 @@ const SCENES = {
     ],
   },
 
+  "gpu-parallel": {
+    title: "Why a graphics chip is good at AI",
+    nodes: [
+      { id: "sums", icon: "grid", label: "Millions of small sums", note: "the work to do" },
+      { id: "cpu", icon: "cpu", label: "CPU", note: "a few powerful cores" },
+      { id: "gpu", icon: "cpu", label: "GPU", note: "thousands of small cores" },
+      { id: "screen", icon: "monitor", label: "A picture on the screen", note: "graphics" },
+      { id: "ai", icon: "server", label: "An AI model", note: "AI" },
+    ],
+    steps: [
+      { focus: "sums", text: "Drawing a picture and training AI have something in common: both need millions of small sums." },
+      { from: "sums", to: "cpu", tag: "a few", text: "A CPU has a few powerful cores. Each one is fast, but only a few sums are done at the same moment." },
+      { from: "sums", to: "gpu", tag: "1000s", text: "A GPU has thousands of small cores. It shares out the sums and does thousands at the same moment." },
+      { from: "gpu", to: "screen", tag: "colours", text: "In a game or a 3D map, the answers are colours, one for each pixel on your screen." },
+      { from: "gpu", to: "ai", tag: "changes", text: "In AI training, the answers are tiny changes that make the model's next guess a little better. Repeat this many times, and the model learns." },
+    ],
+  },
+
   "dns-lookup": {
     title: "What happens when you type a web address",
     nodes: [
