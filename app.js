@@ -793,9 +793,9 @@ function renderHome(){
     </button>`;
   }).join("");
 
-  // Unlisted tracks (KCSE) get a button beside the heading instead of a card
-  const kcseBtn = TRACKS.filter(t => t.unlisted).map(t =>
-    `<a class="btn gold small home-kcse" href="/${t.id}" data-t="${t.id}">${ICON(TRACK_ICON[t.id] || "book", 18)} ${isKcse(t) ? "KCSE Form 4 revision" : esc(t.name)}</a>`).join("");
+  // One tap from a grade to its track. AI Basics spans several grades, so it stays a card only; KCSE is unlisted, so it has no card
+  const gradePicker = `<nav class="grades" aria-label="Pick your grade">${TRACKS.filter(t => t.id !== "ai").map(t =>
+    `<a class="btn ghost small" href="${t.unlisted ? "/" + t.id : "/"}" data-t="${t.id}">${esc(isKcse(t) ? "Form 4 (KCSE)" : t.level.split(" · ")[0])}</a>`).join("")}</nav>`;
 
   const steps = [["book", "Read", "Short cards with Kenyan examples"], ["speaker", "Listen", "Hear the lesson read aloud"],
                  ["flag", "Mission", "Try it: sort, spot, type, build"], ["check", "Quiz", "5 questions. Mistakes are explained"]];
@@ -814,7 +814,8 @@ function renderHome(){
       ${resume ? `<button class="btn teal resume" id="resume">▶ Continue: ${esc(resume.code)} · ${esc(resume.name)}</button>` : ""}
     </section>
     ${finder}
-    <div class="home-head"><h2 class="home-h2">Your tracks</h2>${kcseBtn}</div>
+    <h2 class="home-h2">Your tracks</h2>
+    ${gradePicker}
     <div class="grid">${trackCards}</div>
   ` : `
     <section class="hero landing">
@@ -827,14 +828,16 @@ function renderHome(){
         <li>${ICON("book", 18)} Mapped to CBE</li>
       </ul>
     </section>
+    <h2 class="home-h2">Pick your grade</h2>
+    ${gradePicker}
     ${finder}
-    <div class="home-head"><h2 class="home-h2">Choose your track</h2>${kcseBtn}</div>
+    <h2 class="home-h2">All tracks</h2>
     <div class="grid">${trackCards}</div>
     <h2 class="home-h2">How each lesson works</h2>
     <ol class="howto">${steps.map(([ic, t, d]) => `<li><span class="howto-ic">${ICON(ic, 26)}</span><b>${t}</b><span>${d}</span></li>`).join("")}</ol>
     <div class="parents">
       <b>For teachers and parents.</b> Tech Tayari is free and needs no sign-up. Progress is saved on the learner's
-      own device (use <b>Backup</b> to keep a copy), and it keeps working without internet once opened.
+      own device (once you start a lesson, a <b>Backup</b> button at the top lets you keep a copy), and it keeps working without internet once opened.
       Open it in Chrome and choose <i>Add to Home screen</i> to use it like an app.
     </div>
   `;

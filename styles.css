@@ -24,9 +24,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;pa
 main{max-width:960px;margin:0 auto;padding:28px 20px 60px}
 footer{max-width:960px;margin:0 auto;padding:24px 20px 48px;color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line)}
 .foot-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.foot-links{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
-.foot-links a{font-weight:700;color:var(--green-d)}
-.foot-share{display:inline-flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:var(--muted)}
+.foot-links{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center}
+.foot-links a{font-weight:700;color:var(--green-d);display:inline-block;padding:12px 0}
+.foot-share{display:inline-flex;flex-wrap:wrap;gap:0 16px;align-items:center;color:var(--muted)}
 .share-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:14px}
 
 /* auth */
@@ -131,7 +131,7 @@ label.q:first-child{margin-top:0}
 .rail{display:flex;gap:6px;margin:0 0 20px}
 .chip{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 6px;border-radius:12px;font-weight:800;font-size:13px;letter-spacing:.04em;background:#e7ede8;color:var(--muted);border:2px solid transparent}
 .chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chip[disabled]{opacity:.65}
+.chip[disabled]{opacity:.85}
 .chip.done{color:var(--green);cursor:pointer}
 .chip.now{color:#fff;background:var(--green);border-color:var(--green-d)}
 
@@ -414,7 +414,7 @@ svg.i{flex:none;vertical-align:-.2em}
   .task-n{width:26px;height:26px;font-size:14px}
   .modTitle h2{font-size:24px;line-height:1.2}
   .modTitle .ri-num{min-width:38px;height:38px;font-size:15px}
-  .chip{flex-direction:column;gap:2px;padding:7px 2px;font-size:10.5px;letter-spacing:.02em}
+  .chip{flex-direction:column;gap:2px;padding:7px 1px;font-size:12px;letter-spacing:0}
   .rowitem{flex-wrap:wrap;row-gap:4px}
   .ri-badge{flex-basis:100%;padding-left:58px}
   .rc-head h3{font-size:21px}
@@ -426,10 +426,9 @@ svg.i{flex:none;vertical-align:-.2em}
   .xp-ctl .btn.small{padding:7px 10px;font-size:14px}
 }
 
-/* Home: heading row with the KCSE button beside it */
-.home-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 30px 0 0; }
-.home-head .home-h2 { margin: 0; }
-.home-kcse { text-decoration: none; }
+/* Home: one button per grade */
+.grades { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.grades .btn { text-decoration: none; min-height: 44px; }
 
 /* Keyboard focus: a clear ring on anything you can tab to (mouse and touch clicks don't show it) */
 :focus-visible { outline: 3px solid var(--gold-d); outline-offset: 2px; }
