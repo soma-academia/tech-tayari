@@ -17,7 +17,7 @@ video_channel: Code.org
 
 ### 🌐 A network of computers
 
-The internet is millions of computers all over the world joined together so they can share information. When you open a website or send a WhatsApp, you are using the internet.
+The internet is billions of phones, computers and other devices all over the world, joined together so they can share information. When you open a website or send a WhatsApp, you are using the internet.
 
 ### 📡 How your phone connects
 
@@ -29,29 +29,29 @@ Your message is broken into small pieces called packets, like sending a long let
 
 ### 🏢 Websites live on servers
 
-A website is kept on a powerful computer called a server that is always on. When you visit tingg.africa or a school site, your phone asks that server for the page.
+A website is kept on a powerful computer called a server that is always on. When you visit wikipedia.org or a school site, your phone asks that server for the page.
 
-### 🔒 The padlock means safe
+### 🔒 https keeps your data private
 
-When you see https and a padlock in the address bar, your connection is encrypted — scrambled so others can't read it. Look for the padlock before typing a password or paying.
+When a web address starts with https, your connection is encrypted: scrambled so others can't read it. Some browsers show this as a padlock. Chrome shows a small settings icon instead: tap it and look for "Connection is secure". Before typing a password or paying, check for https and check the website's name too, because fake sites can also use https.
 
 ## Listen
 
-- The internet is millions of computers joined together to share information.
+- The internet is billions of devices joined together to share information.
 - Your phone joins through Wi-Fi or mobile data from Safaricom or Airtel.
 - That connects you to your ISP — the company that provides internet.
 - Your message travels as small pieces called packets.
 - Websites live on always-on computers called servers.
 - When you visit a site, your phone asks that server for the page.
-- See https and a padlock? That means your connection is safe. Always check.
+- See https? Your connection is private. Always check the website's name too.
 
 ## Mission: Internet explorer
 
 - Ask a grown-up: does your home/school use Wi-Fi or mobile data? Which network?
-- Open a website and look at the address bar — find the padlock and the https.
+- Open a website and tap the icon beside its address. Can you find https, a padlock, or "Connection is secure"?
 - Name one thing you do that needs the internet, and one that does not.
 
-Question: Your connection type, and whether the site showed a padlock.
+Question: Your connection type, and whether the site used https.
 
 ## Quiz
 
@@ -60,7 +60,7 @@ Question: Your connection type, and whether the site showed a padlock.
 - [ ] One big computer kept safe in Nairobi
 - [ ] A type of phone that has apps
 - [ ] The Wi-Fi box in your house or school
-Why: The internet is a worldwide network: millions of computers linked together so they can send information.
+Why: The internet is a worldwide network: billions of devices linked together so they can send information.
 
 ### A company that provides internet is called an...
 - [x] ISP
@@ -90,26 +90,26 @@ Why: A message is split into small packets that travel separate ways and are put
 - [ ] Printer
 Why: A server is a computer that stays on day and night, sending web pages to anyone who asks for them.
 
-### A padlock and https in the address bar means...
+### What does https at the start of a web address mean?
 - [x] Your connection is encrypted (scrambled)
 - [ ] The website is free to use
 - [ ] The page will load faster
 - [ ] The site has no adverts
-Why: The padlock means what you send is scrambled on the way, so other people can't read it.
+Why: With https, what you send is scrambled on the way, so other people can't read it. It does not prove that the site is honest.
 
 ### Before typing a password on a site, check for...
-- [x] The padlock / https
-- [ ] A bright, nice-looking design
+- [x] https and the right website name
+- [ ] A bright, nice-looking design with a logo
 - [ ] Lots of pictures and adverts
 - [ ] A big Login button
-Why: Check for the padlock and https first, so your password is scrambled while it travels to the site.
+Why: https scrambles your password on the way, and the right name means it is going to the real site, not a fake one.
 
-### Can you connect to the internet with wireless Wi-Fi without cables plugged into your phone?
-- [x] Yes, Wi-Fi sends signals through the air
-- [ ] No, phones always need a cable to go online
-- [ ] Only when the phone is plugged into a TV
-- [ ] Only if the phone is charging at the time
-Why: Wi-Fi uses radio waves to carry information through the air between the router and your phone.
+### Which of these needs the internet?
+- [x] Sending a WhatsApp message
+- [ ] Adding numbers in the calculator app
+- [ ] Looking at photos saved on your phone
+- [ ] Typing a story in a saved document
+Why: A WhatsApp message must travel to another phone, but the calculator, saved photos and saved documents are already on your device.
 
 ### A network of computers connected together allows them to...
 - [x] Share files, messages and resources

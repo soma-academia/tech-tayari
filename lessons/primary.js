@@ -627,26 +627,26 @@
     "why": "The letters after the dot show the file type: .jpg is a photo and .pdf is a document."
    },
    {
-    "q": "Why do we put files into folders?",
+    "q": "You have typed a long story. What should you do before switching off?",
     "options": [
-     "To organise and find them easily",
-     "To make the files smaller in size",
-     "To stop the files from opening",
-     "To delete them faster"
+     "Save it, so it is not lost",
+     "Turn the screen brightness down",
+     "Close the app without saving",
+     "Rename the folder it will go in"
     ],
     "a": 0,
-    "why": "When related files sit together in a named folder, you find what you need without searching everywhere."
+    "why": "Work you have not saved can be lost when the computer switches off, so save often while you work."
    },
    {
-    "q": "If you want to keep your original file and make an edited version, you use...",
+    "q": "You have homework files for five subjects. What is the tidiest way to keep them?",
     "options": [
-     "Save As",
-     "Save",
-     "Delete",
-     "Print"
+     "In one folder for each subject",
+     "All mixed together on the desktop",
+     "In files named 1, 2, 3, 4 and 5",
+     "In the Recycle Bin, so they take no space"
     ],
     "a": 0,
-    "why": "Save would write over the original, but Save As makes a new copy under a new name and keeps the original."
+    "why": "A folder for each subject keeps related files together, so you always know where to look."
    },
    {
     "q": "Which of these is a safe place for a backup copy?",
@@ -825,7 +825,7 @@
    {
     "icon": "🌐",
     "title": "A network of computers",
-    "text": "The internet is millions of computers all over the world joined together so they can share information. When you open a website or send a WhatsApp, you are using the internet."
+    "text": "The internet is billions of phones, computers and other devices all over the world, joined together so they can share information. When you open a website or send a WhatsApp, you are using the internet."
    },
    {
     "icon": "📡",
@@ -840,31 +840,31 @@
    {
     "icon": "🏢",
     "title": "Websites live on servers",
-    "text": "A website is kept on a powerful computer called a server that is always on. When you visit tingg.africa or a school site, your phone asks that server for the page."
+    "text": "A website is kept on a powerful computer called a server that is always on. When you visit wikipedia.org or a school site, your phone asks that server for the page."
    },
    {
     "icon": "🔒",
-    "title": "The padlock means safe",
-    "text": "When you see https and a padlock in the address bar, your connection is encrypted — scrambled so others can't read it. Look for the padlock before typing a password or paying."
+    "title": "https keeps your data private",
+    "text": "When a web address starts with https, your connection is encrypted: scrambled so others can't read it. Some browsers show this as a padlock. Chrome shows a small settings icon instead: tap it and look for \"Connection is secure\". Before typing a password or paying, check for https and check the website's name too, because fake sites can also use https."
    }
   ],
   "listen": [
-   "The internet is millions of computers joined together to share information.",
+   "The internet is billions of devices joined together to share information.",
    "Your phone joins through Wi-Fi or mobile data from Safaricom or Airtel.",
    "That connects you to your ISP — the company that provides internet.",
    "Your message travels as small pieces called packets.",
    "Websites live on always-on computers called servers.",
    "When you visit a site, your phone asks that server for the page.",
-   "See https and a padlock? That means your connection is safe. Always check."
+   "See https? Your connection is private. Always check the website's name too."
   ],
   "mission": {
    "title": "Internet explorer",
    "steps": [
     "Ask a grown-up: does your home/school use Wi-Fi or mobile data? Which network?",
-    "Open a website and look at the address bar — find the padlock and the https.",
+    "Open a website and tap the icon beside its address. Can you find https, a padlock, or \"Connection is secure\"?",
     "Name one thing you do that needs the internet, and one that does not."
    ],
-   "question": "Your connection type, and whether the site showed a padlock."
+   "question": "Your connection type, and whether the site used https."
   },
   "quiz": [
    {
@@ -876,7 +876,7 @@
      "The Wi-Fi box in your house or school"
     ],
     "a": 0,
-    "why": "The internet is a worldwide network: millions of computers linked together so they can send information."
+    "why": "The internet is a worldwide network: billions of devices linked together so they can send information."
    },
    {
     "q": "A company that provides internet is called an...",
@@ -923,7 +923,7 @@
     "why": "A server is a computer that stays on day and night, sending web pages to anyone who asks for them."
    },
    {
-    "q": "A padlock and https in the address bar means...",
+    "q": "What does https at the start of a web address mean?",
     "options": [
      "Your connection is encrypted (scrambled)",
      "The website is free to use",
@@ -931,29 +931,29 @@
      "The site has no adverts"
     ],
     "a": 0,
-    "why": "The padlock means what you send is scrambled on the way, so other people can't read it."
+    "why": "With https, what you send is scrambled on the way, so other people can't read it. It does not prove that the site is honest."
    },
    {
     "q": "Before typing a password on a site, check for...",
     "options": [
-     "The padlock / https",
-     "A bright, nice-looking design",
+     "https and the right website name",
+     "A bright, nice-looking design with a logo",
      "Lots of pictures and adverts",
      "A big Login button"
     ],
     "a": 0,
-    "why": "Check for the padlock and https first, so your password is scrambled while it travels to the site."
+    "why": "https scrambles your password on the way, and the right name means it is going to the real site, not a fake one."
    },
    {
-    "q": "Can you connect to the internet with wireless Wi-Fi without cables plugged into your phone?",
+    "q": "Which of these needs the internet?",
     "options": [
-     "Yes, Wi-Fi sends signals through the air",
-     "No, phones always need a cable to go online",
-     "Only when the phone is plugged into a TV",
-     "Only if the phone is charging at the time"
+     "Sending a WhatsApp message",
+     "Adding numbers in the calculator app",
+     "Looking at photos saved on your phone",
+     "Typing a story in a saved document"
     ],
     "a": 0,
-    "why": "Wi-Fi uses radio waves to carry information through the air between the router and your phone."
+    "why": "A WhatsApp message must travel to another phone, but the calculator, saved photos and saved documents are already on your device."
    },
    {
     "q": "A network of computers connected together allows them to...",

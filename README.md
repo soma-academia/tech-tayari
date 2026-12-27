@@ -11,6 +11,7 @@ A free, offline-first course in computers, the internet, AI and Computer Studies
 | AI Basics | 7–11 | A1–A6 |
 | Computer Studies I | 10 | S1–S12 |
 | Computer Studies II | 11 | S13–S23 |
+| KCSE Computer Studies (revision, at /kcse) | Form 4 | K1–K7 |
 
 Every module runs through the same steps: **Read → Listen → Watch → Mission → Quiz**, with hands-on tasks, animated explainers and mastery levels.
 

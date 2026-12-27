@@ -73,7 +73,7 @@ const SCENES = {
       { focus: "you", text: "You type www.ecitizen.go.ke. Names are easy for people, but computers find each other using numbers called IP addresses." },
       { from: "you", to: "dns", tag: "IP for ecitizen.go.ke?", text: "Your device asks a DNS server: what is the IP address for this name?" },
       { from: "dns", to: "you", tag: "IP address", text: "The DNS server replies with the IP address. Your device remembers it for a while, so next time is faster (that's caching)." },
-      { from: "you", to: "web", tag: "HTTPS hello", text: "Your browser connects to that IP and sets up HTTPS, the padlock. From now on the data is scrambled (encrypted) on the way." },
+      { from: "you", to: "web", tag: "HTTPS hello", text: "Your browser connects to that IP and sets up HTTPS. From now on the data is scrambled (encrypted) on the way." },
       { from: "you", to: "web", tag: "GET page", text: "It sends an HTTP request: please send me the page." },
       { from: "web", to: "you", tag: "page", text: "The server sends back a response with the page, and your browser draws it on the screen." },
     ],

@@ -6,9 +6,9 @@ name: RAM & Storage
 part: Memory and the Disk
 cbe: strand
 strand: Grade 7–9 · Memory & storage basics
-video: DKGZlaPlVLY
-video_title: How Computers Work: CPU, Memory, Input & Output
-video_channel: Code.org
+video:
+video_title:
+video_channel:
 explainer: memory
 ---
 
@@ -77,12 +77,12 @@ Why: Storage is non-volatile, so it keeps your files with no power; RAM, VRAM an
 - [ ] A floppy disk
 Why: An SSD stores data on flash chips with no moving parts, so it never waits for a disk to spin or an arm to move.
 
-### If RAM fills up, the computer...
-- [x] Slows down
-- [ ] Speeds up
-- [ ] Gets more storage space
-- [ ] Deletes your open files
-Why: With no free RAM, the computer moves data out to the much slower disk and back again, so everything takes longer.
+### A laptop has 8 GB of RAM and 512 GB of storage. Where is a photo from last year kept?
+- [x] In the 512 GB of storage
+- [ ] In the 8 GB of RAM
+- [ ] Inside the CPU's cache
+- [ ] In the screen's memory
+Why: Storage keeps files for years, even with the power off; RAM holds only what you are using now and empties when you switch off.
 
 ### A good fix when RAM is full is to...
 - [x] Close unused tabs and apps

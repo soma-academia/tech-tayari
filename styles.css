@@ -20,7 +20,6 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;pa
 .hud .who{font-weight:800;display:inline-flex;align-items:center;gap:6px}
 .hud .prog{color:var(--muted);font-weight:700}
 .sync.ok{color:var(--green)} .sync.err{color:var(--red)}
-.badge-guest{background:#fff3cd;color:#856404;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid #ffeeba}
 
 main{max-width:960px;margin:0 auto;padding:28px 20px 60px}
 footer{max-width:960px;margin:0 auto;padding:24px 20px 48px;color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line)}
@@ -72,6 +71,10 @@ label.q:first-child{margin-top:0}
 .howto li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:2px}
 .howto-ic{font-size:26px}
 .howto li span:last-child{color:var(--muted);font-size:15px}
+.finder{margin-top:24px;max-width:560px}
+.finder .list{margin-top:12px}
+.finder .hint{margin:10px 0 0}
+.finder .hint a{text-decoration:underline}
 .parents{margin-top:24px;background:#eef3ee;border-radius:14px;padding:16px 18px;font-size:16px;color:var(--ink2)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;text-align:left;box-shadow:0 1px 3px rgba(20,36,28,.05);transition:transform .08s,box-shadow .15s,border-color .15s}
@@ -101,11 +104,7 @@ label.q:first-child{margin-top:0}
 .rowitem:hover{border-color:var(--green)}
 .ri-num{font-family:Nunito,system-ui,sans-serif;font-weight:900;color:#fff;background:var(--green);border-radius:10px;min-width:44px;height:44px;display:grid;place-items:center;font-size:18px}
 .ri-main{flex:1}
-.ri-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px}
 .ri-t{font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:18px}
-.tag-badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:12px;line-height:1.3;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-.tag-cbe{background:#e8f5e9;color:#1e6a32;border:1px solid #b7dfbf}
-.tag-nice{background:#f3effc;color:#6b3ba7;border:1px solid #ddd1f6}
 .ri-s{color:var(--muted);font-size:14px}
 .ri-badge{font-size:13px;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
 .ri-badge.mastered{color:var(--gold-d)} .ri-badge.practised{color:var(--green)} .ri-badge.learning{color:var(--teal)} .ri-badge.new{color:var(--muted)}
@@ -117,7 +116,7 @@ label.q:first-child{margin-top:0}
 .kcse-scope{background:#fff8e6;border:1px solid #f0d58a;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;margin:0 0 18px}
 .cbe-disclaimer{background:#f7fbf8;border:1px solid #cce3d2;border-radius:10px;padding:10px 14px;font-size:12px;color:var(--ink2);margin-top:20px;text-align:center}
 
-.continue{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#eef3ee;border-radius:14px;padding:16px 20px;margin-top:20px;flex-wrap:wrap}
+.continue{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#eef3ee;border-radius:14px;padding:16px 20px;margin:0 0 22px;flex-wrap:wrap}
 .continue b{font-family:Nunito,system-ui,sans-serif;font-size:19px;display:block}
 .continue span{color:var(--muted)}
 
@@ -143,6 +142,7 @@ label.q:first-child{margin-top:0}
 .listen{text-align:center;padding:16px 0}
 .byte{font-size:56px;color:var(--green)}
 .readcard p{margin:0;font-size:18px;line-height:1.6;text-align:left}
+.readcard p + p{margin-top:14px}
 .rc-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .rc-head h3{font-family:Nunito,system-ui,sans-serif;margin:0;font-size:24px;line-height:1.2}
 .rc-ic{font-size:32px;line-height:1;flex:none}
@@ -162,14 +162,17 @@ svg.i{flex:none;vertical-align:-.2em}
 .vwrap{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000}
 .vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vmeta{margin-top:10px;color:var(--muted);font-size:14px}
-.novideo{text-align:center;padding:26px 0}
-.novideo h3{font-family:Nunito,system-ui,sans-serif;font-size:24px;margin:8px 0}
 
 /* mission */
 .mission h3{font-family:Nunito,system-ui,sans-serif;font-size:24px;margin:0 0 16px}
 .mstep{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:#f1f5f1;margin-bottom:10px;border:2px solid transparent;font-size:17px;width:100%;text-align:left}
 .mstep .box{flex:none;width:28px;height:28px;border-radius:8px;border:3px solid var(--muted);display:grid;place-items:center;font-weight:900;color:#fff}
 .mstep.on{border-color:var(--green)} .mstep.on .box{background:var(--green);border-color:var(--green)}
+/* Skip a step that needs a device or a grown-up the learner does not have */
+.skip{background:none;border:0;padding:10px 0 2px;color:var(--green-d);font-size:15px;font-weight:700;text-decoration:underline;text-align:left}
+.skip[hidden]{display:none}
+.task.skipped{border-style:dashed}
+.task.skipped .field{opacity:.55}
 /* Interactive mission tasks */
 .task{display:flex;gap:14px;padding:18px;border:2px solid var(--line);border-radius:14px;margin-bottom:14px;background:#fff}
 .task.done{border-color:var(--green);background:#f6fbf7}
@@ -281,6 +284,7 @@ svg.i{flex:none;vertical-align:-.2em}
 .lp-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
 .lp-card h2{font-family:Nunito,system-ui,sans-serif;font-size:21px;margin:0 0 6px}
 .lp-card p{margin:0;line-height:1.6}
+.lp-card p + p{margin-top:12px}
 .lp-card ul{margin:6px 0 0;padding-left:20px}
 .lp-list li{margin:6px 0}
 .lp-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0}
@@ -363,7 +367,6 @@ svg.i{flex:none;vertical-align:-.2em}
 
 /* Admin Shell */
 .admin-header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap}
-.admin-tabs{display:flex;gap:10px;margin-bottom:20px}
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:22px}
 .stat-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
 .stat-val{font-family:Nunito,system-ui,sans-serif;font-size:32px;font-weight:900;color:var(--green);line-height:1}
@@ -401,6 +404,10 @@ svg.i{flex:none;vertical-align:-.2em}
   .hud #hud-report{display:none} /* still in the footer as "Learner Report" */
   .hud .btn.small{padding:6px 10px;font-size:13px;box-shadow:0 3px 0 var(--green-d)}
   .hud .btn.ghost.small{box-shadow:inset 0 0 0 2px var(--line)}
+  .stat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .stat-card{padding:10px}
+  .stat-lbl{font-size:12px}
+  .track-h{line-height:1.2}
   .task{flex-direction:column;gap:8px;padding:14px 12px}
   .hero.landing h1{font-size:30px}
   .howto{grid-template-columns:1fr 1fr}

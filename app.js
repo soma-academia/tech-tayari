@@ -252,16 +252,34 @@ function toast(msg){
 }
 
 /* ---------- modal layer ---------- */
+let modalOpener = null;   // gets keyboard focus back when the dialog closes
 function openModal(contentHtml){
-  $modal.innerHTML = `<div class="modal-card"><button class="modal-close" id="modal-x" aria-label="Close">&times;</button>${contentHtml}</div>`;
+  if (!$modal.classList.contains("show")) modalOpener = document.activeElement;
+  $modal.innerHTML = `<div class="modal-card" role="dialog" aria-modal="true" tabindex="-1"><button class="modal-close" id="modal-x" aria-label="Close">&times;</button>${contentHtml}</div>`;
   $modal.classList.add("show");
+  const card = $modal.firstElementChild, title = card.querySelector("h2, h3");
+  if (title) card.setAttribute("aria-label", title.textContent);
   document.getElementById("modal-x").onclick = closeModal;
   $modal.onclick = e => { if (e.target === $modal) closeModal(); };
+  card.focus();
 }
 function closeModal(){
   $modal.classList.remove("show");
   $modal.innerHTML = "";
+  if (modalOpener && modalOpener.isConnected) modalOpener.focus();
+  modalOpener = null;
 }
+// In a dialog, Escape closes it and Tab stays inside it
+window.addEventListener("keydown", e => {
+  if (!$modal.classList.contains("show")) return;
+  if (e.key === "Escape") return closeModal();
+  if (e.key !== "Tab") return;
+  const items = [...$modal.querySelectorAll("a[href], button:not([disabled]), input, select, textarea")].filter(x => x.offsetParent);
+  if (!items.length) return;
+  const first = items[0], last = items[items.length - 1], at = document.activeElement;
+  if (e.shiftKey && (at === first || !items.includes(at))) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && (at === last || !$modal.contains(at))) { e.preventDefault(); first.focus(); }
+});
 
 /* ---------- HUD ---------- */
 let syncState = "local";
@@ -748,8 +766,9 @@ function renderAuth(mode){
 /* ---------- home: choose a track ---------- */
 function renderHome(){
   const started = MODS.filter(m => ms(m.id).reached > 0 || ms(m.id).done);
-  // Resume: the first unfinished module the learner has already opened, else none
-  const resume = MODS.find(m => !ms(m.id).done && ms(m.id).reached > 0);
+  // Resume: the lesson opened last; if it is finished, the next one in its track; else any lesson left unfinished
+  const last = MODS.find(m => m.id === lastLesson());
+  const resume = (last && (ms(last.id).done ? nextLesson(last) : last)) || MODS.find(m => !ms(m.id).done && ms(m.id).reached > 0);
   const named = USER.display && USER.display !== "Learner";
 
   const trackCards = HOME_TRACKS.map(t => {
@@ -781,12 +800,20 @@ function renderHome(){
   const steps = [["book", "Read", "Short cards with Kenyan examples"], ["speaker", "Listen", "Hear the lesson read aloud"],
                  ["flag", "Mission", "Try it: sort, spot, type, build"], ["check", "Quiz", "5 questions. Mistakes are explained"]];
 
+  const finder = `
+    <div class="finder" role="search">
+      <label class="q" for="find">Find a lesson</label>
+      <input class="field" id="find" type="search" autocomplete="off" maxlength="60" placeholder="Try: passwords, Python, binary" />
+      <div id="find-out" aria-live="polite"></div>
+    </div>`;
+
   $app.innerHTML = started.length ? `
     <section class="hero">
       <h1>Welcome back${named ? `, <em>${esc(USER.display)}</em>` : ""}.</h1>
       <p>${resume ? "Pick up where you left off." : "Choose a track to keep learning."}</p>
       ${resume ? `<button class="btn teal resume" id="resume">▶ Continue: ${esc(resume.code)} · ${esc(resume.name)}</button>` : ""}
     </section>
+    ${finder}
     <div class="home-head"><h2 class="home-h2">Your tracks</h2>${kcseBtn}</div>
     <div class="grid">${trackCards}</div>
   ` : `
@@ -797,9 +824,10 @@ function renderHome(){
         <li>${ICON("tag", 18)} Free, no ads</li>
         <li>${ICON("wifi", 18)} Works offline</li>
         <li>${ICON("user", 18)} No account needed</li>
-        <li>${ICON("book", 18)} Follows CBE</li>
+        <li>${ICON("book", 18)} Mapped to CBE</li>
       </ul>
     </section>
+    ${finder}
     <div class="home-head"><h2 class="home-h2">Choose your track</h2>${kcseBtn}</div>
     <div class="grid">${trackCards}</div>
     <h2 class="home-h2">How each lesson works</h2>
@@ -813,6 +841,37 @@ function renderHome(){
   $app.querySelectorAll("[data-t]").forEach(b => b.onclick = e => { e.preventDefault(); go({ name: "track", t: b.dataset.t }); });
   const r = document.getElementById("resume");
   if (r) r.onclick = () => openModule(resume.id);
+  const find = document.getElementById("find"), show = () => { const box = document.getElementById("find-out"); if (box && find.isConnected) showFound(find.value, box); };
+  find.oninput = show;
+  // The service worker already keeps every track's lessons for offline use, so this normally costs no extra data
+  find.onfocus = () => loadAllTracks().then(show).catch(() => {});
+}
+
+/* ---------- find a lesson: searches names, topics and card titles (in content.js), then the card text too ---------- */
+const FIND_MAX = 6;
+// "Wi-Fi & cables" -> ["wifi", "cables"]; a typed word matches the start of any of these
+const wordsOf = s => String(s || "").toLowerCase().replace(/[-'’]/g, "").split(/[^a-z0-9]+/).filter(Boolean);
+function findLessons(query){
+  const typed = wordsOf(query);
+  if (typed.join("").length < 2) return null;
+  const has = (list, w) => list.some(x => w.length < 3 ? x === w : x.startsWith(w));   // "ai" is not "airflow"
+  return MODS.map(m => {
+    const name = wordsOf(m.code + " " + m.name), t = TRACKS.find(x => x.id === m.track) || {};
+    const all = [...name, ...wordsOf([m.part, m.strandRef, t.name, t.level, ...(m.topics || [])].join(" "))];
+    const body = m.read ? wordsOf(m.read.map(c => c.text).join(" ")) : [];   // only once the lessons are loaded
+    const points = typed.map(w => has(name, w) ? 100 : has(all, w) ? 10 : has(body, w) ? 1 : 0);
+    return [points.every(Boolean) ? points.reduce((a, b) => a + b) : 0, m];
+  }).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+}
+function showFound(query, box){
+  const found = findLessons(query);
+  if (!found) { box.innerHTML = ""; return; }
+  box.innerHTML = found.length ? `<div class="list">${found.slice(0, FIND_MAX).map(m => {
+    const t = TRACKS.find(x => x.id === m.track);
+    return `<button class="rowitem" data-find="${m.id}"><div class="ri-num">${m.code}</div><div class="ri-main"><span class="ri-t">${esc(m.name)}</span><div class="ri-s">${esc(m.part)} · ${esc(t.level.split(" · ")[0])}</div></div></button>`;
+  }).join("")}</div>${found.length > FIND_MAX ? `<p class="hint">${found.length - FIND_MAX} more. Add another word to narrow it down.</p>` : ""}`
+    : `<p class="hint">No lesson found. Try a shorter word, or <a href="/learn/">see all lessons</a>.</p>`;
+  box.querySelectorAll("[data-find]").forEach(b => b.onclick = () => openModule(b.dataset.find));
 }
 
 /* ---------- track: list modules ---------- */
@@ -836,16 +895,10 @@ function renderTrack(){
 
   const renderModRow = (m) => {
     const lvl = masteryOf(m.id);
-    const cbeBadge = m.cbe === "strand"
-      ? `<span class="tag-badge tag-cbe">${isKcse(t) ? "KCSE" : "CBE"}</span>`
-      : `<span class="tag-badge tag-nice">Going further</span>`;
     return `<button class="rowitem" data-id="${m.id}">
       <div class="ri-num">${m.code}</div>
       <div class="ri-main">
-        <div class="ri-title-row">
-          <span class="ri-t">${esc(m.name)}</span>
-          ${cbeBadge}
-        </div>
+        <span class="ri-t">${esc(m.name)}</span>
         <div class="ri-s">${esc(m.part)}</div>
       </div>
       <div class="ri-badge ${lvl}">${MASTERY_BADGE[lvl] || ""}</div>
@@ -869,6 +922,13 @@ function renderTrack(){
     </div>
     ${doneCount ? `<div class="meter" style="margin-bottom:20px" role="progressbar" aria-label="${doneCount} of ${list.length} modules done" aria-valuenow="${doneCount}" aria-valuemin="0" aria-valuemax="${list.length}"><div class="meter-fill" style="width:${(doneCount/list.length)*100}%"></div></div>` : ""}
 
+    ${next ? `
+      <div class="continue">
+        <div><b>${doneCount || ms(next.id).reached ? "Next" : "Start here"}: ${esc(next.name)}</b><span>${next.code} · ${esc(next.part)}</span></div>
+        <button class="btn teal" id="cont">▶ ${doneCount || ms(next.id).reached ? "Continue" : "Start"}</button>
+      </div>
+    ` : ""}
+
     ${isKcse(t) ? `<div class="kcse-scope">
       <b>What this covers.</b> These lessons revise the <b>Form 4 topics</b> of Paper 1. Paper 1 also tests Forms 1–3
       (programming and flowcharts, number systems, systems development, word processing, databases, the internet and
@@ -888,11 +948,6 @@ function renderTrack(){
         <h3>Congratulations! You finished this track! 🎉</h3>
         <p>You have completed all modules in <b>${esc(t.name)}</b>. See your mastery summary and share your progress!</p>
         <button class="btn gold" id="btn-cert">🎉 See Your Achievement</button>
-      </div>
-    ` : next ? `
-      <div class="continue">
-        <div><b>Next: ${esc(next.name)}</b><span>${next.code} · Next lesson</span></div>
-        <button class="btn teal" id="cont">▶ Continue</button>
       </div>
     ` : ""}
   `;
@@ -916,8 +971,17 @@ const hasWatch = m => hasVideo(m) || !!m.explainer;
 const hasListen = m => (TRACKS.find(t => t.id === m.track) || {}).narration !== false;
 const stepsFor = m => STEPS.filter(st => (st !== "watch" || hasWatch(m)) && (st !== "listen" || hasListen(m)));
 
+// The next lesson in the same track that isn't finished: first the ones after this, then any left earlier
+function nextLesson(m){
+  const list = modsForTrack(m.track), i = list.findIndex(x => x.id === m.id);
+  return [...list.slice(i + 1), ...list.slice(0, i)].find(x => !ms(x.id).done) || null;
+}
+const LS_LAST = "somasmart.last_lesson";
+const lastLesson = () => { try { return localStorage.getItem(LS_LAST) || ""; } catch { return ""; } };
+
 function openModule(id){
   const m = MODS.find(x => x.id === id), s = ms(id);
+  try { localStorage.setItem(LS_LAST, id); } catch {}
   funnel(m, "start");
   let step = s.done ? "read" : STEPS[Math.min(s.reached, 4)];
   if (step === "listen" && !hasListen(m)) step = "watch";
@@ -1000,6 +1064,25 @@ function advance(m, s, from){
 }
 
 /* ---------- READ ---------- */
+// Long cards (mostly KCSE notes) are shown as short paragraphs of whole sentences. Same rule as paragraphs() in _build.py.
+function paragraphs(text){
+  text = String(text || "");
+  if (text.length <= 420) return [text];
+  const parts = [], out = [];
+  let from = 0, m;
+  const end = /[.!?][)"”']*\s+(?=[A-Z"“])/g;
+  while ((m = end.exec(text))) {
+    if (/(?:\be\.g|\bi\.e|\bvs|\betc)\.$/.test(text.slice(from, m.index + 1))) continue;
+    parts.push(text.slice(from, m.index + m[0].length).trim()); from = m.index + m[0].length;
+  }
+  parts.push(text.slice(from).trim());
+  for (const p of parts) {
+    if (out.length && out[out.length - 1].length + p.length < 240) out[out.length - 1] += " " + p;
+    else out.push(p);
+  }
+  return out;
+}
+
 function stepRead(m, s, el){
   let idx = 0;
   const draw = () => {
@@ -1007,13 +1090,13 @@ function stepRead(m, s, el){
     el.innerHTML = `
       <div class="readcard">
         <div class="rc-head"><span class="rc-ic" aria-hidden="true">${esc(c.icon)}</span><h3>${esc(c.title)}</h3></div>
-        <p>${esc(c.text)}</p>
+        ${paragraphs(c.text).map(p => `<p>${esc(p)}</p>`).join("")}
       </div>
       <div class="stepFoot">
-        <div class="dots">${m.read.map((_, i) => `<i class="${i <= idx ? "on" : ""}"></i>`).join("")}</div>
+        <div class="dots" role="img" aria-label="Card ${idx + 1} of ${m.read.length}">${m.read.map((_, i) => `<i class="${i <= idx ? "on" : ""}"></i>`).join("")}</div>
         <div class="row">
           ${hasListen(m) ? `<button class="btn ghost small" id="say">${ICON("speaker", 18)} Read to me</button>` : ""}
-          ${idx > 0 ? `<button class="btn ghost small" id="prev">←</button>` : ""}
+          ${idx > 0 ? `<button class="btn ghost small" id="prev" aria-label="Previous card">←</button>` : ""}
           <button class="btn" id="nx">${idx < m.read.length - 1 ? "Next" : "Done"}</button>
         </div>
       </div>
@@ -1197,6 +1280,9 @@ function stepMission(m, s, el){
   const st = (s.mission = s.mission || { ticks: [], answer: "" });
   if (tasks.length && !Array.isArray(st.tasks)) st.tasks = tasks.map(() => ({}));
   if (!tasks.length && !Array.isArray(st.answers)) st.answers = mi.steps.map(() => "");
+  // Many steps need a computer or a grown-up. A learner without one can skip a step and still reach the quiz
+  if (!Array.isArray(st.skip)) st.skip = [];
+  const stepDone = i => st.skip.includes(i) || !!cleanText(st.answers[i]);
 
   el.innerHTML = `
     <div class="mission">
@@ -1212,6 +1298,7 @@ function stepMission(m, s, el){
         <div class="task" data-s="${i}"><div class="task-n">${i + 1}</div><div class="task-body">
           <label class="q" for="ans${i}">${esc(t)}</label>
           <input class="field" id="ans${i}" data-s="${i}" maxlength="240" autocomplete="off" value="${esc(st.answers[i] || "")}" placeholder="What did you find?" />
+          <button class="skip" type="button" data-skip="${i}"></button>
         </div></div>
       `).join("")}
     </div>
@@ -1228,9 +1315,9 @@ function stepMission(m, s, el){
       nx.disabled = left > 0;
       mhint.textContent = left ? `${left} task${left === 1 ? "" : "s"} left to finish.` : "All tasks done. Great work!";
     } else {
-      const left = st.answers.filter(a => !cleanText(a)).length;
+      const left = mi.steps.filter((_, i) => !stepDone(i)).length;
       nx.disabled = left > 0;
-      mhint.textContent = left ? `Write what you found for ${left} more step${left === 1 ? "" : "s"}.` : "All steps done. Great work!";
+      mhint.textContent = left ? `${left} step${left === 1 ? "" : "s"} left. Write what you found, or skip a step you can't do.` : st.skip.length ? "Ready. Come back to the skipped steps when you can." : "All steps done. Great work!";
     }
   };
 
@@ -1250,11 +1337,25 @@ function stepMission(m, s, el){
   });
 
   el.querySelectorAll("input[data-s]").forEach(inp => inp.oninput = () => {
-    st.answers[+inp.dataset.s] = inp.value;
-    inp.closest(".task").classList.toggle("done", !!cleanText(inp.value));
-    ok(); queueSave();
+    const i = +inp.dataset.s;
+    st.answers[i] = inp.value;
+    if (cleanText(inp.value)) st.skip = st.skip.filter(x => x !== i);
+    drawSkips(); ok(); queueSave();
   });
-  el.querySelectorAll("input[data-s]").forEach(inp => inp.closest(".task").classList.toggle("done", !!cleanText(inp.value)));
+  const drawSkips = () => el.querySelectorAll(".skip").forEach(b => {
+    const i = +b.dataset.skip, skipped = st.skip.includes(i), box = b.closest(".task");
+    b.textContent = skipped ? "Skipped. Undo" : "I can't do this now. Skip";
+    b.setAttribute("aria-label", `${b.textContent}: step ${i + 1}`);
+    b.hidden = !skipped && !!cleanText(st.answers[i]);
+    box.classList.toggle("done", !!cleanText(st.answers[i]));
+    box.classList.toggle("skipped", skipped);
+  });
+  el.querySelectorAll(".skip").forEach(b => b.onclick = () => {
+    const i = +b.dataset.skip;
+    st.skip = st.skip.includes(i) ? st.skip.filter(x => x !== i) : [...st.skip, i];
+    drawSkips(); ok(); queueSave();
+  });
+  drawSkips();
   nx.onclick = () => advance(m, s, "mission");
   ok();
 }
@@ -1504,7 +1605,7 @@ function stepQuiz(m, s, el){
       </div>
       <div class="why" id="why"></div>
       <div class="stepFoot">
-        <span class="hint">Click or press 1–4 to answer.</span>
+        <span class="hint">Tap an answer, or press 1–${x.options.length}.</span>
         <button class="btn" id="nx" disabled>${k < N - 1 ? "Next" : "See Result"}</button>
       </div>
     `;
@@ -1570,6 +1671,7 @@ function stepQuiz(m, s, el){
     s.mastery = masteryOf(m.id);
     queueSave();
     const lvl = masteryOf(m.id);
+    const nextM = passed ? nextLesson(m) : null;
 
     el.innerHTML = `
       <div class="result">
@@ -1585,7 +1687,8 @@ function stepQuiz(m, s, el){
         <div class="row" style="justify-content:center;margin-top:22px;flex-wrap:wrap">
           ${passed ? `
             ${mistakes.length ? `<button class="btn ghost" id="rvm">Review my mistakes</button>` : ""}
-            <button class="btn" id="mp">Back to Track</button>
+            <button class="btn ${nextM ? "ghost" : ""}" id="mp">Back to Track</button>
+            ${nextM ? `<button class="btn" id="nl">Next: ${esc(nextM.code)} · ${esc(nextM.name)}</button>` : ""}
           ` : `
             <button class="btn" id="rvm">Review my mistakes</button>
             <button class="btn ghost" id="rv">Re-read the lesson</button>
@@ -1599,6 +1702,8 @@ function stepQuiz(m, s, el){
 
     const mp = document.getElementById("mp");
     if (mp) mp.onclick = () => go({ name: "track", t: m.track });
+    const nl = document.getElementById("nl");
+    if (nl) nl.onclick = () => openModule(nextM.id);
     const rv = document.getElementById("rv");
     if (rv) rv.onclick = () => go({ name: "mod", id: m.id, step: "read" });
     const rvm = document.getElementById("rvm");

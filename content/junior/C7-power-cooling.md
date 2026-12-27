@@ -111,16 +111,16 @@ Why: Every part depends on the PSU's power; a good one gives steady voltage and 
 - [ ] The CPU gets faster because it runs at a higher temperature
 Why: Clogged fins can't release heat, so the fan spins harder and the chip slows itself down to avoid overheating.
 
-### Why should you never cheap out on a generic, unbranded Power Supply (PSU)?
+### Why should you avoid a cheap, unbranded power supply (PSU)?
 - [x] A bad PSU can send power spikes that damage other parts
 - [ ] Cheap PSUs only work with old processors
 - [ ] It makes the CPU run at a lower clock speed
 - [ ] Unbranded PSUs cannot plug into a modern motherboard at all
 Why: Quality PSUs have protections that cut power during a fault; cheap ones may fail and send unstable voltage into the motherboard and drives.
 
-### Thermal throttling is a feature that...
-- [x] Protects the chip by lowering its speed when hot
-- [ ] Raises the clock speed when the chip is cool
-- [ ] Turns the fans off so the PC is quieter
-- [ ] Deletes temporary files to free up space
-Why: By running slower, the chip makes less heat; this prevents permanent damage, though the computer feels slow until it cools.
+### A computer's parts need about 400 W in total. Which power supply is the best choice?
+- [x] A good-quality 550 W PSU
+- [ ] A good-quality 300 W PSU
+- [ ] A good-quality 400 W PSU, with nothing to spare
+- [ ] Any PSU that fits, whatever its watts
+Why: The PSU must supply enough for every part with some to spare, so 550 W covers the 400 W needed and leaves room for busy moments.

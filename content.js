@@ -67,7 +67,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 4–6 · Digital devices & their parts",
-   "explainer": "input-process-output"
+   "explainer": "input-process-output",
+   "topics": [
+    "What is a computer?",
+    "The brain: CPU",
+    "Memory and storage",
+    "Input and output",
+    "Hardware vs software"
+   ]
   },
   {
    "track": "primary",
@@ -82,7 +89,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 4–6 · Basic operations: mouse & keyboard",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Using the mouse",
+    "The keyboard",
+    "Shift and Caps",
+    "Copy, cut, paste",
+    "Touch screens"
+   ]
   },
   {
    "track": "primary",
@@ -97,7 +111,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 4–6 · File handling / basic operations",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "What is a file?",
+    "Folders keep order",
+    "Save often",
+    "Name things clearly",
+    "Back it up"
+   ]
   },
   {
    "track": "primary",
@@ -112,7 +133,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 4–6 · Digital safety & responsible use",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Your secret identity",
+    "Strong passwords",
+    "Spot the tricks",
+    "Strangers online",
+    "Balance your time"
+   ]
   },
   {
    "track": "primary",
@@ -127,7 +155,14 @@ window.COURSE = {
    },
    "cbe": "nice",
    "strandRef": null,
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "A network of computers",
+    "How your phone connects",
+    "Messages travel in pieces",
+    "Websites live on servers",
+    "https keeps your data private"
+   ]
   },
   {
    "track": "junior",
@@ -142,7 +177,13 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 7–9 · Hardware basics: the motherboard & boot",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Press power",
+    "The motherboard",
+    "Drivers are translators",
+    "Opening a program"
+   ]
   },
   {
    "track": "junior",
@@ -157,7 +198,14 @@ window.COURSE = {
    },
    "cbe": "nice",
    "strandRef": null,
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "The decision maker",
+    "Clock speed (GHz)",
+    "Newer can be smarter",
+    "Cores and threads",
+    "Cache: the near shelf"
+   ]
   },
   {
    "track": "junior",
@@ -172,7 +220,14 @@ window.COURSE = {
    },
    "cbe": "nice",
    "strandRef": null,
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Built from triangles",
+    "Painting pixels",
+    "Many small workers",
+    "Shading and light",
+    "Upscaling tricks"
+   ]
   },
   {
    "track": "junior",
@@ -181,13 +236,20 @@ window.COURSE = {
    "name": "RAM & Storage",
    "part": "Memory and the Disk",
    "video": {
-    "id": "DKGZlaPlVLY",
-    "title": "How Computers Work: CPU, Memory, Input & Output",
-    "channel": "Code.org"
+    "id": "",
+    "title": "",
+    "channel": ""
    },
    "cbe": "strand",
    "strandRef": "Grade 7–9 · Memory & storage basics",
-   "explainer": "memory"
+   "explainer": "memory",
+   "topics": [
+    "RAM is the backpack",
+    "Storage is the shelf",
+    "SSD vs HDD",
+    "When RAM fills up",
+    "How big?"
+   ]
   },
   {
    "track": "junior",
@@ -202,7 +264,14 @@ window.COURSE = {
    },
    "cbe": "nice",
    "strandRef": null,
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Frames per second",
+    "Two kinds of slow",
+    "Ping and latency",
+    "Screen refresh (Hz)",
+    "Find the bottleneck"
+   ]
   },
   {
    "track": "junior",
@@ -217,7 +286,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 7–9 · Digital safety & security",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Strong, unique passwords",
+    "Two-step verification",
+    "Phishing and scams",
+    "Your digital footprint",
+    "Balance and wellbeing"
+   ]
   },
   {
    "track": "junior",
@@ -232,7 +308,14 @@ window.COURSE = {
    },
    "cbe": "nice",
    "strandRef": null,
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "The power supply",
+    "Watts and demand",
+    "Work makes heat",
+    "Thermal paste & coolers",
+    "Airflow and dust"
+   ]
   },
   {
    "track": "junior",
@@ -247,7 +330,14 @@ window.COURSE = {
    },
    "cbe": "nice",
    "strandRef": null,
-   "explainer": "bits"
+   "explainer": "bits",
+   "topics": [
+    "The bit",
+    "8 bits = a byte",
+    "The size ladder",
+    "Everyday sizes",
+    "Speed vs size"
+   ]
   },
   {
    "track": "junior",
@@ -262,7 +352,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 7–9 · Networks: device to server",
-   "explainer": "network-path"
+   "explainer": "network-path",
+   "topics": [
+    "Your local network (LAN)",
+    "Packets",
+    "ISP and the wider internet",
+    "IP addresses",
+    "Why distance matters"
+   ]
   },
   {
    "track": "junior",
@@ -277,7 +374,15 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 7–9 · How the web works: domains, DNS & HTTPS",
-   "explainer": "dns-lookup"
+   "explainer": "dns-lookup",
+   "topics": [
+    "Websites vs the internet",
+    "Domain names",
+    "DNS: the internet's address book",
+    "Loading a page: request & response",
+    "HTTP vs HTTPS",
+    "Trust and certificates"
+   ]
   },
   {
    "track": "ai",
@@ -292,7 +397,14 @@ window.COURSE = {
    },
    "cbe": "nice",
    "strandRef": null,
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Artificial intelligence",
+    "Rules or learning?",
+    "AI around you",
+    "Narrow AI",
+    "What AI can't do"
+   ]
   },
   {
    "track": "ai",
@@ -307,7 +419,14 @@ window.COURSE = {
    },
    "cbe": "nice",
    "strandRef": null,
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Data is AI's food",
+    "Labels",
+    "Features",
+    "Training data and test data",
+    "Garbage in, garbage out"
+   ]
   },
   {
    "track": "ai",
@@ -322,7 +441,14 @@ window.COURSE = {
    },
    "cbe": "nice",
    "strandRef": null,
-   "explainer": "decision-tree"
+   "explainer": "decision-tree",
+   "topics": [
+    "What a model is",
+    "Decision trees",
+    "Training is trial and improvement",
+    "Accuracy and testing",
+    "Overfitting"
+   ]
   },
   {
    "track": "ai",
@@ -337,7 +463,14 @@ window.COURSE = {
    },
    "cbe": "nice",
    "strandRef": null,
-   "explainer": "next-word"
+   "explainer": "next-word",
+   "topics": [
+    "Generative AI",
+    "Predicting the next word",
+    "Confident but wrong",
+    "What it knows depends on its data",
+    "Good prompts, good use"
+   ]
   },
   {
    "track": "ai",
@@ -352,7 +485,14 @@ window.COURSE = {
    },
    "cbe": "nice",
    "strandRef": null,
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "What AI bias is",
+    "A real example: faces",
+    "Another example: hiring",
+    "Bias close to home",
+    "Making AI fairer"
+   ]
   },
   {
    "track": "ai",
@@ -367,7 +507,14 @@ window.COURSE = {
    },
    "cbe": "nice",
    "strandRef": null,
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Deepfakes",
+    "Voice-clone scams",
+    "Check before you share",
+    "Protect your privacy",
+    "Honest, healthy use"
+   ]
   },
   {
    "track": "senior",
@@ -382,7 +529,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 10 · 1.1 Evolution of Computers · 1.2 Computer Architecture",
-   "explainer": "input-process-output"
+   "explainer": "input-process-output",
+   "topics": [
+    "Calculating before electricity",
+    "Generations of computers",
+    "Smaller, faster, cheaper",
+    "The von Neumann architecture",
+    "Buses: the computer's roads"
+   ]
   },
   {
    "track": "senior",
@@ -397,7 +551,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 10 · 1.3 Input/Output (I/O) Devices",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Input devices",
+    "Automatic data capture",
+    "Output devices",
+    "Both input and output",
+    "Connecting devices"
+   ]
   },
   {
    "track": "senior",
@@ -412,7 +573,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 10 · 1.4 Computer storage · 1.5 Central Processing Unit (CPU)",
-   "explainer": "memory"
+   "explainer": "memory",
+   "topics": [
+    "Primary storage",
+    "Secondary storage",
+    "Measuring storage",
+    "Caring for storage",
+    "Inside the CPU"
+   ]
   },
   {
    "track": "senior",
@@ -427,7 +595,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 10 · 1.6 Operating System (OS)",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "What an operating system is",
+    "What the OS manages",
+    "How you talk to it",
+    "Types of operating systems",
+    "Keeping the OS healthy"
+   ]
   },
   {
    "track": "senior",
@@ -442,7 +617,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 10 · 1.7 Computer setup",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Ports and cables",
+    "Power",
+    "The setup procedure",
+    "Safety first",
+    "E-waste"
+   ]
   },
   {
    "track": "senior",
@@ -457,7 +639,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 10 · 2.1 Data communication · 2.2 Data Transmission Media",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "The five parts of communication",
+    "Direction: simplex, half-duplex, full-duplex",
+    "Protocols and layered models",
+    "Guided media: cables",
+    "Unguided media and bandwidth"
+   ]
   },
   {
    "track": "senior",
@@ -472,7 +661,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 10 · 2.3 Computer Network Elements · 2.4 Network Topologies",
-   "explainer": "network-path"
+   "explainer": "network-path",
+   "topics": [
+    "Types of networks by size",
+    "Network devices",
+    "Choosing a network",
+    "Physical and logical topology",
+    "Common physical topologies"
+   ]
   },
   {
    "track": "senior",
@@ -487,7 +683,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 10 · 3.1 Computer Programming Concepts · 3.2 Program development",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Programming words",
+    "Levels of programming languages",
+    "Compilers and interpreters",
+    "Stages of program development",
+    "Algorithms, pseudocode and flowcharts"
+   ]
   },
   {
    "track": "senior",
@@ -502,7 +705,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 10 · 3.3 Identifiers and Operators",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Variables and constants",
+    "Naming rules (identifiers)",
+    "Data types",
+    "Input and output",
+    "Operators"
+   ]
   },
   {
    "track": "senior",
@@ -517,7 +727,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 10 · 3.4 Control Structures",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Three control structures",
+    "Selection with if, elif and else",
+    "for loops",
+    "while loops",
+    "break and continue"
+   ]
   },
   {
    "track": "senior",
@@ -532,7 +749,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 10 · 3.5 Data Structures",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Lists",
+    "Tuples and sets",
+    "Dictionaries",
+    "Two-dimensional lists",
+    "Searching and sorting"
+   ]
   },
   {
    "track": "senior",
@@ -547,7 +771,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 10 · 3.6 Functions",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Why functions?",
+    "Built-in and user-defined",
+    "Defining a function",
+    "Parameters and return values",
+    "Scope: local and global"
+   ]
   },
   {
    "track": "senior11",
@@ -562,7 +793,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 11 · 1.1 Data Representation",
-   "explainer": "bits"
+   "explainer": "bits",
+   "topics": [
+    "Four number systems",
+    "Decimal to binary",
+    "Back to decimal with place values",
+    "Binary, octal and hex shortcuts",
+    "Character codes: ASCII, EBCDIC, BCD"
+   ]
   },
   {
    "track": "senior11",
@@ -577,7 +815,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 11 · 1.2 Binary Arithmetic Operations",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Adding in binary",
+    "Unsigned numbers",
+    "Sign and magnitude",
+    "One's and two's complement",
+    "Subtracting by adding"
+   ]
   },
   {
    "track": "senior11",
@@ -592,7 +837,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 11 · 1.3 Logic Gates",
-   "explainer": "logic-gates"
+   "explainer": "logic-gates",
+   "topics": [
+    "What a logic gate is",
+    "AND, OR, NOT",
+    "NAND, NOR, XOR, XNOR",
+    "Truth tables",
+    "Boolean expressions"
+   ]
   },
   {
    "track": "senior11",
@@ -607,7 +859,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 11 · 1.4 Logic Circuits",
-   "explainer": "logic-circuit"
+   "explainer": "logic-circuit",
+   "topics": [
+    "From gates to circuits",
+    "A burglar alarm circuit",
+    "Boolean expressions from circuits",
+    "Truth tables for circuits",
+    "The half adder"
+   ]
   },
   {
    "track": "senior11",
@@ -622,7 +881,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 11 · 2.1 Computer Network Standards and Protocols",
-   "explainer": "dns-lookup"
+   "explainer": "dns-lookup",
+   "topics": [
+    "Why standards exist",
+    "Common protocols",
+    "The TCP/IP model",
+    "The OSI model",
+    "Encapsulation and decapsulation"
+   ]
   },
   {
    "track": "senior11",
@@ -637,7 +903,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 11 · 2.2 Network Security",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "The CIA triad",
+    "Common threats",
+    "Technical controls",
+    "Access control",
+    "Keeping it secure"
+   ]
   },
   {
    "track": "senior11",
@@ -652,7 +925,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 11 · 3.1 Object Oriented Programming (OOP) Concepts",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Two ways to organise programs",
+    "Classes and objects",
+    "Encapsulation and abstraction",
+    "Inheritance and polymorphism",
+    "UML class diagrams"
+   ]
   },
   {
    "track": "senior11",
@@ -667,7 +947,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 11 · 3.2 Object Oriented Programming Implementation",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Declaring a class",
+    "Creating and using objects",
+    "Instance and class (static) variables",
+    "Visibility",
+    "Relationships between classes"
+   ]
   },
   {
    "track": "senior11",
@@ -682,7 +969,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 11 · 3.3 Relational Database Fundamentals",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Databases and the DBMS",
+    "Database models",
+    "Tables, records and fields",
+    "Keys",
+    "Relationships and ER diagrams"
+   ]
   },
   {
    "track": "senior11",
@@ -697,7 +991,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 11 · 3.4 Structured Query Language (SQL)",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "What SQL is",
+    "DDL: defining structure",
+    "DML: changing data",
+    "DQL: asking questions",
+    "Relationships in SQL"
+   ]
   },
   {
    "track": "senior11",
@@ -712,7 +1013,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "Grade 11 · 3.5 Web Development Fundamentals",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Web words",
+    "HTML: structure",
+    "CSS: style",
+    "Static and dynamic pages",
+    "A dynamic web app, end to end"
+   ]
   },
   {
    "track": "kcse",
@@ -727,7 +1035,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "KCSE 451 · Form 4 · Networking and data communication",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "What a network is, and why we network",
+    "Limitations of networking",
+    "Data communication terms",
+    "Transmission modes, serial and parallel",
+    "In the exam"
+   ]
   },
   {
    "track": "kcse",
@@ -742,7 +1057,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "KCSE 451 · Form 4 · Networking and data communication",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Twisted pair and coaxial cable",
+    "Fibre optic cable",
+    "Microwave and satellite",
+    "Radio, infrared, Bluetooth and cellular",
+    "In the exam"
+   ]
   },
   {
    "track": "kcse",
@@ -757,7 +1079,16 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "KCSE 451 · Form 4 · Networking and data communication",
-   "explainer": "network-path"
+   "explainer": "network-path",
+   "topics": [
+    "Network devices",
+    "Network software and network models",
+    "Choosing a network operating system",
+    "Topologies",
+    "Network security",
+    "Threats and data integrity",
+    "In the exam"
+   ]
   },
   {
    "track": "kcse",
@@ -772,7 +1103,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "KCSE 451 · Form 4 · Application areas of ICT",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Financial systems",
+    "Retail systems",
+    "Reservation systems",
+    "Education",
+    "In the exam"
+   ]
   },
   {
    "track": "kcse",
@@ -787,7 +1125,16 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "KCSE 451 · Form 4 · Application areas of ICT",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Industry",
+    "Robots in hospitals",
+    "Science, research and libraries",
+    "Transport, entertainment and the home",
+    "Self-driving and self-parking vehicles",
+    "Expert systems, marketing, VR and law enforcement",
+    "In the exam"
+   ]
   },
   {
    "track": "kcse",
@@ -802,7 +1149,14 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "KCSE 451 · Form 4 · Impact of ICT on society",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Effects on employment",
+    "Workers' health and ergonomics",
+    "Environment and culture",
+    "Breakthroughs and future trends",
+    "In the exam"
+   ]
   },
   {
    "track": "kcse",
@@ -817,7 +1171,15 @@ window.COURSE = {
    },
    "cbe": "strand",
    "strandRef": "KCSE 451 · Form 4 · Career opportunities in ICT",
-   "explainer": ""
+   "explainer": "",
+   "topics": [
+    "Building systems and software",
+    "Data, networks and the web",
+    "Support, management and business",
+    "Cloud computing jobs",
+    "Further education and choosing a course",
+    "In the exam"
+   ]
   }
  ]
 };

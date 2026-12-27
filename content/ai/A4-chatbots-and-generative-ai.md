@@ -34,7 +34,7 @@ A model only knows patterns from its training data, which stops at a certain dat
 
 ### 💬 Good prompts, good use
 
-A prompt is what you type to the chatbot. Clear prompts get better answers: say who you are, what you need, and how you want it ("Explain photosynthesis to a Grade 7 learner in 5 short points"). Use it to explain, quiz you, or give feedback, not to do your work for you.
+A prompt is what you type to the chatbot. Clear prompts get better answers: say your grade, what you need, and how you want it, but never your name or other personal details ("Explain photosynthesis to a Grade 7 learner in 5 short points"). Use it to explain, quiz you, or give feedback, not to do your work for you.
 
 ## Listen
 

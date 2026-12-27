@@ -135,19 +135,19 @@ Why: Computers break and phones get lost, so back up any work or photos that mat
 - [ ] Website addresses
 Why: The letters after the dot show the file type: .jpg is a photo and .pdf is a document.
 
-### Why do we put files into folders?
-- [x] To organise and find them easily
-- [ ] To make the files smaller in size
-- [ ] To stop the files from opening
-- [ ] To delete them faster
-Why: When related files sit together in a named folder, you find what you need without searching everywhere.
+### You have typed a long story. What should you do before switching off?
+- [x] Save it, so it is not lost
+- [ ] Turn the screen brightness down
+- [ ] Close the app without saving
+- [ ] Rename the folder it will go in
+Why: Work you have not saved can be lost when the computer switches off, so save often while you work.
 
-### If you want to keep your original file and make an edited version, you use...
-- [x] Save As
-- [ ] Save
-- [ ] Delete
-- [ ] Print
-Why: Save would write over the original, but Save As makes a new copy under a new name and keeps the original.
+### You have homework files for five subjects. What is the tidiest way to keep them?
+- [x] In one folder for each subject
+- [ ] All mixed together on the desktop
+- [ ] In files named 1, 2, 3, 4 and 5
+- [ ] In the Recycle Bin, so they take no space
+Why: A folder for each subject keeps related files together, so you always know where to look.
 
 ### Which of these is a safe place for a backup copy?
 - [x] A flash disk or cloud storage

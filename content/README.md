@@ -1,6 +1,7 @@
 # Editing Tech Tayari lessons
 
-Every module is one Markdown file in `content/primary/` (Grade 4–6), `content/junior/` (Grade 7–9) `content/senior/` (Grade 10), `content/senior11/` (Grade 11) or `content/ai/` (AI Basics, Grade 7–11).
+Every module is one Markdown file in `content/primary/` (Grade 4–6), `content/junior/` (Grade 7–9), `content/senior/` (Grade 10), `content/senior11/` (Grade 11),
+`content/ai/` (AI Basics, Grade 7–11) or `content/kcse/` (KCSE revision, Form 4).
 To fix a typo or improve a card, open the file on GitHub, click the ✏️ pencil, edit, and propose the change.
 You don't need to know any programming.
 
@@ -76,4 +77,7 @@ and `primary/D2-mouse-keyboard.md` for full examples.
 
 - English only: no Kiswahili or Sheng words. Practical Kenyan examples. No pop culture.
 - KSh, not other currencies.
+- Use well-known, neutral example websites, such as wikipedia.org, google.com or ecitizen.go.ke.
+- Say "https", not only "padlock": Chrome no longer shows a padlock.
+- Each quiz question in a module should test something different. To replace one, keep its position: saved votes use it.
 - Technical facts are checked before release, especially C6, C9 and C10.

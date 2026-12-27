@@ -118,9 +118,9 @@ Why: AI and 3D graphics break into millions of small, similar calculations that 
 - [ ] Flash drive
 Why: VRAM (video RAM) sits on the graphics card next to the GPU and holds textures, frames and models for quick access.
 
-### Ray tracing simulates graphics by...
-- [x] Calculating the path of light rays as they bounce
-- [ ] Stretching a smaller image to fill the screen
-- [ ] Drawing the scene with flat 2D lines only
-- [ ] Lowering the resolution to raise the frame rate
-Why: By following rays of light between the scene and the camera, the GPU can show how light reflects and casts shadows, as in real life.
+### What do shaders do?
+- [x] Add light, shadow and shine to a scene
+- [ ] Store games when the power is off
+- [ ] Connect the screen to the internet
+- [ ] Cool the graphics card when it gets hot
+Why: Shaders are small programs that run on the GPU and work out how light, shadow and shine should look on each surface.

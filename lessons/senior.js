@@ -805,7 +805,7 @@
     "options": [
      "To manage hardware and run other programs",
      "To type and format letters, reports and other documents",
-     "To type documents",
+     "To connect the computer to a printer",
      "To play music"
     ],
     "a": 0,

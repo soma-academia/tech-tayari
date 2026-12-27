@@ -85,7 +85,7 @@ Why: Real-time systems guarantee a response within strict time limits, which saf
 ### What is the main job of an operating system?
 - [x] To manage hardware and run other programs
 - [ ] To type and format letters, reports and other documents
-- [ ] To type documents
+- [ ] To connect the computer to a printer
 - [ ] To play music
 Why: The OS sits between hardware and apps, sharing out the CPU, memory, storage and devices.
 

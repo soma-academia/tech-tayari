@@ -104,12 +104,12 @@ Why: Hertz means times per second: a 60 Hz screen refreshes 60 times each second
 - [ ] How many photos are saved on the disk?
 Why: Low FPS and high ping feel similar but need different fixes, so first work out whether the device or the network is the cause.
 
-### If your monitor is 144 Hz, what is the maximum number of frames per second it can physically display?
-- [x] 144 FPS
-- [ ] 60 FPS
-- [ ] 240 FPS
-- [ ] 1000 FPS
-Why: Each refresh shows one frame, so a 144 Hz screen can display at most 144 frames per second, however many the GPU draws.
+### Video calls keep freezing, but offline games run smoothly. What should you check first?
+- [x] The internet connection
+- [ ] The graphics card
+- [ ] The screen's refresh rate
+- [ ] The amount of free storage
+Why: Offline games run smoothly, so the computer is fast enough; video calls also depend on the network, so that is the likely cause.
 
 ### Jitter in network connections refers to...
 - [x] Variation in ping (latency) over time

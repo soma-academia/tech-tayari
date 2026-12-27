@@ -1475,7 +1475,7 @@
    {
     "icon": "📝",
     "title": "In the exam",
-    "text": "KCSE typically asks: \"State three duties of a database administrator\", \"Differentiate between a programmer and a systems analyst\", \"Name the ICT career responsible for maintaining a website\" \"State three factors to consider when choosing an institution for further training in ICT\" or \"State three skills expected of a person working for a cloud services company\". Remember the key differences: the systems analyst designs the system, the programmer codes it, the computer operator runs it, the technician repairs it. A computer engineer works on hardware, a software engineer on software. Give duties as action phrases, such as \"backing up the database\", and give at least as many points as the question asks."
+    "text": "KCSE typically asks: \"State three duties of a database administrator\", \"Differentiate between a programmer and a systems analyst\", \"Name the ICT career responsible for maintaining a website\", \"State three factors to consider when choosing an institution for further training in ICT\" or \"State three skills expected of a person working for a cloud services company\". Remember the key differences: the systems analyst designs the system, the programmer codes it, the computer operator runs it, the technician repairs it. A computer engineer works on hardware, a software engineer on software. Give duties as action phrases, such as \"backing up the database\", and give at least as many points as the question asks."
    }
   ],
   "listen": [

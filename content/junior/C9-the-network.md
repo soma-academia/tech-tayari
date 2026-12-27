@@ -134,12 +134,12 @@ Why: 192.168.x.x is a private range kept for local networks; the router lets all
 - [ ] Higher FPS in games
 Why: Packets take longer to cross long distances and pass through more routers, so the round trip, your ping, gets longer.
 
-### What is the primary role of a router in a home or school network?
-- [x] To forward packets between your LAN and other networks
-- [ ] To store copies of popular websites so that they load faster
-- [ ] To encrypt every website you visit with HTTPS
-- [ ] To give your computer more storage for downloads
-Why: A router reads each packet's destination IP address and sends it the right way, between your home network and your ISP.
+### Why do some websites use a CDN (content delivery network)?
+- [x] It keeps copies closer to users, so pages load faster
+- [ ] It gives every visitor a private IP address
+- [ ] It replaces the ISP, so visitors need no data bundle
+- [ ] It scrambles passwords
+Why: Distance adds delay, so a copy on a nearby server reaches you sooner than one on another continent.
 
 ### Which protocol ensures reliable packet delivery by acknowledging received packets?
 - [x] TCP

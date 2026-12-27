@@ -52,7 +52,7 @@ A site's certificate is issued by a trusted authority after checking that the si
 
 ## Mission: Look under the hood of the web
 
-- Open a website and click the padlock (in Chrome, the settings icon beside the address). Find the certificate and see which domain it was issued to.
+- On a computer, open wikipedia.org and click the padlock (in Chrome, the settings icon beside the address). Find the certificate and see which domain it was issued to.
 - With a grown-up, open Command Prompt/Terminal and run: nslookup safaricom.co.ke  — note the IP address it returns.
 - Compare two site addresses and explain which looks genuine and which could be a look-alike phishing name.
 
@@ -87,12 +87,12 @@ Why: Read the domain from the right: .go.ke is for the Kenyan government. The ot
 - [ ] www.google.co.ke
 Why: Zeros swapped in for the letter o is a classic trick. google.co.ke is Google's real Kenya site.
 
-#### What does HTTPS (the padlock in some browsers) prove?
+#### What does HTTPS prove?
 - [x] The connection to the named site is encrypted
 - [ ] The site is honest and safe
 - [ ] The site is run by the government
 - [ ] The site has no viruses
-Why: HTTPS protects your data on the way. Scam sites can have a padlock too, so always check the domain.
+Why: HTTPS protects your data on the way. Scam sites can use HTTPS too, so always check the domain.
 
 ## Quiz
 

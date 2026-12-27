@@ -460,15 +460,15 @@
     "why": "VRAM (video RAM) sits on the graphics card next to the GPU and holds textures, frames and models for quick access."
    },
    {
-    "q": "Ray tracing simulates graphics by...",
+    "q": "What do shaders do?",
     "options": [
-     "Calculating the path of light rays as they bounce",
-     "Stretching a smaller image to fill the screen",
-     "Drawing the scene with flat 2D lines only",
-     "Lowering the resolution to raise the frame rate"
+     "Add light, shadow and shine to a scene",
+     "Store games when the power is off",
+     "Connect the screen to the internet",
+     "Cool the graphics card when it gets hot"
     ],
     "a": 0,
-    "why": "By following rays of light between the scene and the camera, the GPU can show how light reflects and casts shadows, as in real life."
+    "why": "Shaders are small programs that run on the GPU and work out how light, shadow and shine should look on each surface."
    }
   ]
  },
@@ -553,15 +553,15 @@
     "why": "An SSD stores data on flash chips with no moving parts, so it never waits for a disk to spin or an arm to move."
    },
    {
-    "q": "If RAM fills up, the computer...",
+    "q": "A laptop has 8 GB of RAM and 512 GB of storage. Where is a photo from last year kept?",
     "options": [
-     "Slows down",
-     "Speeds up",
-     "Gets more storage space",
-     "Deletes your open files"
+     "In the 512 GB of storage",
+     "In the 8 GB of RAM",
+     "Inside the CPU's cache",
+     "In the screen's memory"
     ],
     "a": 0,
-    "why": "With no free RAM, the computer moves data out to the much slower disk and back again, so everything takes longer."
+    "why": "Storage keeps files for years, even with the power off; RAM holds only what you are using now and empties when you switch off."
    },
    {
     "q": "A good fix when RAM is full is to...",
@@ -756,15 +756,15 @@
     "why": "Low FPS and high ping feel similar but need different fixes, so first work out whether the device or the network is the cause."
    },
    {
-    "q": "If your monitor is 144 Hz, what is the maximum number of frames per second it can physically display?",
+    "q": "Video calls keep freezing, but offline games run smoothly. What should you check first?",
     "options": [
-     "144 FPS",
-     "60 FPS",
-     "240 FPS",
-     "1000 FPS"
+     "The internet connection",
+     "The graphics card",
+     "The screen's refresh rate",
+     "The amount of free storage"
     ],
     "a": 0,
-    "why": "Each refresh shows one frame, so a 144 Hz screen can display at most 144 frames per second, however many the GPU draws."
+    "why": "Offline games run smoothly, so the computer is fast enough; video calls also depend on the network, so that is the likely cause."
    },
    {
     "q": "Jitter in network connections refers to...",
@@ -1150,7 +1150,7 @@
     "why": "Clogged fins can't release heat, so the fan spins harder and the chip slows itself down to avoid overheating."
    },
    {
-    "q": "Why should you never cheap out on a generic, unbranded Power Supply (PSU)?",
+    "q": "Why should you avoid a cheap, unbranded power supply (PSU)?",
     "options": [
      "A bad PSU can send power spikes that damage other parts",
      "Cheap PSUs only work with old processors",
@@ -1161,15 +1161,15 @@
     "why": "Quality PSUs have protections that cut power during a fault; cheap ones may fail and send unstable voltage into the motherboard and drives."
    },
    {
-    "q": "Thermal throttling is a feature that...",
+    "q": "A computer's parts need about 400 W in total. Which power supply is the best choice?",
     "options": [
-     "Protects the chip by lowering its speed when hot",
-     "Raises the clock speed when the chip is cool",
-     "Turns the fans off so the PC is quieter",
-     "Deletes temporary files to free up space"
+     "A good-quality 550 W PSU",
+     "A good-quality 300 W PSU",
+     "A good-quality 400 W PSU, with nothing to spare",
+     "Any PSU that fits, whatever its watts"
     ],
     "a": 0,
-    "why": "By running slower, the chip makes less heat; this prevents permanent damage, though the computer feels slow until it cools."
+    "why": "The PSU must supply enough for every part with some to spare, so 550 W covers the 400 W needed and leaves room for busy moments."
    }
   ]
  },
@@ -1513,15 +1513,15 @@
     "why": "Packets take longer to cross long distances and pass through more routers, so the round trip, your ping, gets longer."
    },
    {
-    "q": "What is the primary role of a router in a home or school network?",
+    "q": "Why do some websites use a CDN (content delivery network)?",
     "options": [
-     "To forward packets between your LAN and other networks",
-     "To store copies of popular websites so that they load faster",
-     "To encrypt every website you visit with HTTPS",
-     "To give your computer more storage for downloads"
+     "It keeps copies closer to users, so pages load faster",
+     "It gives every visitor a private IP address",
+     "It replaces the ISP, so visitors need no data bundle",
+     "It scrambles passwords"
     ],
     "a": 0,
-    "why": "A router reads each packet's destination IP address and sends it the right way, between your home network and your ISP."
+    "why": "Distance adds delay, so a copy on a nearby server reaches you sooner than one on another continent."
    },
    {
     "q": "Which protocol ensures reliable packet delivery by acknowledging received packets?",
@@ -1592,7 +1592,7 @@
   "mission": {
    "title": "Look under the hood of the web",
    "steps": [
-    "Open a website and click the padlock (in Chrome, the settings icon beside the address). Find the certificate and see which domain it was issued to.",
+    "On a computer, open wikipedia.org and click the padlock (in Chrome, the settings icon beside the address). Find the certificate and see which domain it was issued to.",
     "With a grown-up, open Command Prompt/Terminal and run: nslookup safaricom.co.ke  — note the IP address it returns.",
     "Compare two site addresses and explain which looks genuine and which could be a look-alike phishing name."
    ],
@@ -1651,7 +1651,7 @@
        "why": "Zeros swapped in for the letter o is a classic trick. google.co.ke is Google's real Kenya site."
       },
       {
-       "q": "What does HTTPS (the padlock in some browsers) prove?",
+       "q": "What does HTTPS prove?",
        "options": [
         "The connection to the named site is encrypted",
         "The site is honest and safe",
@@ -1659,7 +1659,7 @@
         "The site has no viruses"
        ],
        "answer": 0,
-       "why": "HTTPS protects your data on the way. Scam sites can have a padlock too, so always check the domain."
+       "why": "HTTPS protects your data on the way. Scam sites can use HTTPS too, so always check the domain."
       }
      ]
     }
