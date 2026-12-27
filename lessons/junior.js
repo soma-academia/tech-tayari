@@ -795,17 +795,17 @@
    {
     "icon": "🔒",
     "title": "Strong, unique passwords",
-    "text": "Use a long password and a different one for each important account. A passphrase like 'twoGoats!eatGrass' is strong and easier to remember than 'p@ss'. Never reuse your email password elsewhere."
+    "text": "Use a long password and a different one for each important account. A passphrase like 'twoGoats!eatGrass' is strong and easier to remember than 'p@ss'. Make up your own; never copy an example. Never reuse your email password elsewhere."
    },
    {
     "icon": "🔑",
     "title": "Two-step verification",
-    "text": "Turn on 2FA (two-step verification) where you can: a password PLUS a code (SMS (Short Message Service, a text message) or an app). Even if someone learns your password, they still can't get in. Like two locks on one door."
+    "text": "Turn on 2FA (two-step verification) where you can: a password PLUS a code (SMS (Short Message Service, a text message) or an app). Even if someone learns your password, they still need the code to get in. Like two locks on one door. Never share that code with anyone."
    },
    {
     "icon": "🎣",
     "title": "Phishing and scams",
-    "text": "Phishing is a fake message pretending to be a bank, M-Pesa or a friend, trying to steal your login or money. Clues: urgency ('act NOW'), odd links, spelling mistakes, requests for a PIN (Personal Identification Number) or password. Confirm before you click."
+    "text": "Phishing is a fake message pretending to be a bank, M-Pesa or a friend, trying to steal your login or money. Clues: urgency ('act NOW'), odd links, spelling mistakes, requests for a PIN (Personal Identification Number) or password. Some scams are well written, so good spelling doesn't prove a message is real. Confirm before you click."
    },
    {
     "icon": "👤",
@@ -859,7 +859,7 @@
       },
       {
        "t": "To keep your KSh 12,450 safe, reply with your PIN and ID number, or confirm them here:",
-       "flag": "No real service ever asks for your PIN. Never share it with anyone."
+       "flag": "No real company asks for your PIN by email, SMS or phone call. Never share it with anyone."
       },
       {
        "t": "http://pesafast-verify.co.ke.secure-login.xyz/confirm",
@@ -922,7 +922,7 @@
      "A lock that stops the phone being stolen"
     ],
     "a": 0,
-    "why": "Even if someone learns your password, they still need the code from your phone or app, so they cannot get in."
+    "why": "Even if someone learns your password, they still need the code from your phone or app, which makes breaking in much harder."
    },
    {
     "q": "Phishing is...",
@@ -958,7 +958,7 @@
     "why": "Once something is posted, others can screenshot or share it, so it may stay online long after you delete your copy."
    },
    {
-    "q": "Real banks and M-Pesa will NEVER ask for your...",
+    "q": "Staff from a real bank or M-Pesa will NEVER ask for your...",
     "options": [
      "PIN or full password",
      "Name when you call customer care",
@@ -1352,7 +1352,7 @@
    {
     "icon": "🔢",
     "title": "IP addresses",
-    "text": "Every device on a network has an IP (Internet Protocol) address, a number that identifies it, like a postal address. Packets use IP addresses to find their way. Public IPs are reachable on the internet; private IPs (like 192.168.x.x) are used inside your LAN."
+    "text": "Every device on a network has an IP (Internet Protocol) address, a number that identifies it, like a postal address. Packets use IP addresses to find their way. Public IPs are reachable on the internet; private IPs (starting 192.168., 10. or 172.16. to 172.31.) are used inside your LAN."
    },
    {
     "icon": "⏱️",
@@ -1372,7 +1372,7 @@
   "mission": {
    "title": "Trace your network",
    "steps": [
-    "Find your device's IP address (phone: Settings > Wi-Fi > the network; PC: 'ipconfig' or 'ifconfig'). Is it a private 192.168.x.x?",
+    "Find your device's IP address (phone: Settings > Wi-Fi > the network; PC: 'ipconfig' or 'ifconfig'). Is it private (starting 192.168., 10. or 172.16. to 172.31.)?",
     "With a grown-up, find who your ISP is.",
     "Run 'tracert google.com' (Windows) or 'traceroute google.com' and count the hops."
    ],
@@ -1428,7 +1428,7 @@
         "A Wi-Fi password"
        ],
        "answer": 0,
-       "why": "Each hop is one router passing your packets along. More hops usually means more delay."
+       "why": "Each hop is one router passing your packets along; the last one is usually the website's server. Distance often adds more delay than the number of hops."
       }
      ]
     }
@@ -1572,12 +1572,12 @@
    {
     "icon": "🔒",
     "title": "HTTP vs HTTPS",
-    "text": "HTTPS (HyperText Transfer Protocol Secure) is HTTP with encryption (TLS): the data is scrambled so others on the network can't read or change it. The padlock means the connection is private and the site proved its identity with a certificate. Never enter a password or pay on plain HTTP."
+    "text": "HTTPS (HyperText Transfer Protocol Secure) is HTTP with encryption (TLS): the data is scrambled so others on the network can't read or change it. Many browsers show a padlock for HTTPS; Chrome shows a small settings icon instead. Both open details about the connection. On plain HTTP, browsers warn 'Not secure': never enter a password or pay there."
    },
    {
     "icon": "🛡️",
     "title": "Trust and certificates",
-    "text": "A site's certificate is issued by a trusted authority and ties the domain to its owner. It's why the padlock matters — it helps confirm you're really talking to safaricom.co.ke and not an impostor. Phishing sites often use look-alike names, so check the address carefully."
+    "text": "A site's certificate is issued by a trusted authority after checking that the site controls its domain name. It confirms you're really connected to safaricom.co.ke, if that is the name in the address bar. It doesn't prove the owner is honest: phishing sites can get certificates for look-alike names, so check the address carefully."
    }
   ],
   "listen": [
@@ -1587,12 +1587,12 @@
    "DNS turns that name into its IP address, like a contact list turning a name into a number.",
    "Your browser sends a request; the server sends back the page. Request and response.",
    "HTTPS adds encryption so others can't read or change your data.",
-   "The padlock and a certificate help prove you're talking to the real site. Check the address!"
+   "A certificate proves you're connected to the name in the address bar, not that the site is honest. Check the address!"
   ],
   "mission": {
    "title": "Look under the hood of the web",
    "steps": [
-    "Open a website and click the padlock — view the certificate and see who it was issued to.",
+    "Open a website and click the padlock (in Chrome, the settings icon beside the address). Find the certificate and see which domain it was issued to.",
     "With a grown-up, open Command Prompt/Terminal and run: nslookup safaricom.co.ke  — note the IP address it returns.",
     "Compare two site addresses and explain which looks genuine and which could be a look-alike phishing name."
    ],
@@ -1616,7 +1616,7 @@
       },
       {
        "t": "Your browser connects to that IP and sets up HTTPS",
-       "note": "HTTPS encrypts the connection. That's the padlock."
+       "note": "HTTPS encrypts the connection, so others on the network can't read it."
       },
       {
        "t": "The server sends the page back and your browser shows it",
@@ -1651,7 +1651,7 @@
        "why": "Zeros swapped in for the letter o is a classic trick. google.co.ke is Google's real Kenya site."
       },
       {
-       "q": "What does the padlock (HTTPS) prove?",
+       "q": "What does HTTPS (the padlock in some browsers) prove?",
        "options": [
         "The connection to the named site is encrypted",
         "The site is honest and safe",
@@ -1722,15 +1722,15 @@
     "why": "With HTTPS, TLS scrambles the data so others on the network, such as on public Wi-Fi, can't read or change it."
    },
    {
-    "q": "The padlock in the address bar means...",
+    "q": "HTTPS in a site's address means...",
     "options": [
-     "Encrypted connection, and the site proved its identity",
+     "The connection to that domain is encrypted",
      "The site is trustworthy and cannot be a phishing scam",
      "The page has been checked for viruses by the browser",
      "The website is free to use and has no adverts"
     ],
     "a": 0,
-    "why": "The padlock shows the traffic is encrypted and the certificate matches the domain; it does not prove the owner is honest, so still check the name."
+    "why": "HTTPS shows the traffic is encrypted and the certificate matches the domain; it does not prove the owner is honest, so still check the name."
    },
    {
     "q": "A phishing site often uses...",
@@ -1746,7 +1746,7 @@
    {
     "q": "You should NEVER enter a password on...",
     "options": [
-     "Plain HTTP (no padlock)",
+     "Plain HTTP (marked 'Not secure')",
      "HTTPS on the official domain",
      "A site you reached by typing its address",
      "Your bank's HTTPS app"

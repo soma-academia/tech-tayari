@@ -30,7 +30,7 @@ Your router passes packets to your ISP (e.g. Safaricom, Zuku, JTL). The ISP conn
 
 ### 🔢 IP addresses
 
-Every device on a network has an IP (Internet Protocol) address, a number that identifies it, like a postal address. Packets use IP addresses to find their way. Public IPs are reachable on the internet; private IPs (like 192.168.x.x) are used inside your LAN.
+Every device on a network has an IP (Internet Protocol) address, a number that identifies it, like a postal address. Packets use IP addresses to find their way. Public IPs are reachable on the internet; private IPs (starting 192.168., 10. or 172.16. to 172.31.) are used inside your LAN.
 
 ### ⏱️ Why distance matters
 
@@ -48,7 +48,7 @@ A server far away means packets travel further, so ping is higher. Content deliv
 
 ## Mission: Trace your network
 
-- Find your device's IP address (phone: Settings > Wi-Fi > the network; PC: 'ipconfig' or 'ifconfig'). Is it a private 192.168.x.x?
+- Find your device's IP address (phone: Settings > Wi-Fi > the network; PC: 'ipconfig' or 'ifconfig'). Is it private (starting 192.168., 10. or 172.16. to 172.31.)?
 - With a grown-up, find who your ISP is.
 - Run 'tracert google.com' (Windows) or 'traceroute google.com' and count the hops.
 
@@ -81,7 +81,7 @@ Why: 192.168.x.x is kept for private networks. Your router shares one public IP 
 - [ ] A lost packet
 - [ ] A website
 - [ ] A Wi-Fi password
-Why: Each hop is one router passing your packets along. More hops usually means more delay.
+Why: Each hop is one router passing your packets along; the last one is usually the website's server. Distance often adds more delay than the number of hops.
 
 ## Quiz
 

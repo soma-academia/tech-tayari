@@ -34,11 +34,11 @@ Your browser sends an HTTP (HyperText Transfer Protocol) request to the site's s
 
 ### 🔒 HTTP vs HTTPS
 
-HTTPS (HyperText Transfer Protocol Secure) is HTTP with encryption (TLS): the data is scrambled so others on the network can't read or change it. The padlock means the connection is private and the site proved its identity with a certificate. Never enter a password or pay on plain HTTP.
+HTTPS (HyperText Transfer Protocol Secure) is HTTP with encryption (TLS): the data is scrambled so others on the network can't read or change it. Many browsers show a padlock for HTTPS; Chrome shows a small settings icon instead. Both open details about the connection. On plain HTTP, browsers warn 'Not secure': never enter a password or pay there.
 
 ### 🛡️ Trust and certificates
 
-A site's certificate is issued by a trusted authority and ties the domain to its owner. It's why the padlock matters — it helps confirm you're really talking to safaricom.co.ke and not an impostor. Phishing sites often use look-alike names, so check the address carefully.
+A site's certificate is issued by a trusted authority after checking that the site controls its domain name. It confirms you're really connected to safaricom.co.ke, if that is the name in the address bar. It doesn't prove the owner is honest: phishing sites can get certificates for look-alike names, so check the address carefully.
 
 ## Listen
 
@@ -48,11 +48,11 @@ A site's certificate is issued by a trusted authority and ties the domain to its
 - DNS turns that name into its IP address, like a contact list turning a name into a number.
 - Your browser sends a request; the server sends back the page. Request and response.
 - HTTPS adds encryption so others can't read or change your data.
-- The padlock and a certificate help prove you're talking to the real site. Check the address!
+- A certificate proves you're connected to the name in the address bar, not that the site is honest. Check the address!
 
 ## Mission: Look under the hood of the web
 
-- Open a website and click the padlock — view the certificate and see who it was issued to.
+- Open a website and click the padlock (in Chrome, the settings icon beside the address). Find the certificate and see which domain it was issued to.
 - With a grown-up, open Command Prompt/Terminal and run: nslookup safaricom.co.ke  — note the IP address it returns.
 - Compare two site addresses and explain which looks genuine and which could be a look-alike phishing name.
 
@@ -67,7 +67,7 @@ Label: What happens when you open a website? Tap the steps in order.
 3. DNS replies with the site's IP address
    > Now your device knows which server to talk to.
 4. Your browser connects to that IP and sets up HTTPS
-   > HTTPS encrypts the connection. That's the padlock.
+   > HTTPS encrypts the connection, so others on the network can't read it.
 5. The server sends the page back and your browser shows it
    > Request, then response. That is how every page loads.
 
@@ -87,7 +87,7 @@ Why: Read the domain from the right: .go.ke is for the Kenyan government. The ot
 - [ ] www.google.co.ke
 Why: Zeros swapped in for the letter o is a classic trick. google.co.ke is Google's real Kenya site.
 
-#### What does the padlock (HTTPS) prove?
+#### What does HTTPS (the padlock in some browsers) prove?
 - [x] The connection to the named site is encrypted
 - [ ] The site is honest and safe
 - [ ] The site is run by the government
@@ -131,12 +131,12 @@ Why: The request asks for a page; the server answers with an HTTP response that 
 - [ ] Uses a shorter, faster web address
 Why: With HTTPS, TLS scrambles the data so others on the network, such as on public Wi-Fi, can't read or change it.
 
-### The padlock in the address bar means...
-- [x] Encrypted connection, and the site proved its identity
+### HTTPS in a site's address means...
+- [x] The connection to that domain is encrypted
 - [ ] The site is trustworthy and cannot be a phishing scam
 - [ ] The page has been checked for viruses by the browser
 - [ ] The website is free to use and has no adverts
-Why: The padlock shows the traffic is encrypted and the certificate matches the domain; it does not prove the owner is honest, so still check the name.
+Why: HTTPS shows the traffic is encrypted and the certificate matches the domain; it does not prove the owner is honest, so still check the name.
 
 ### A phishing site often uses...
 - [x] A look-alike domain name
@@ -146,7 +146,7 @@ Why: The padlock shows the traffic is encrypted and the certificate matches the 
 Why: Scammers can't use the real domain, so they pick names that look close, like kra-itax.co, hoping you won't read carefully.
 
 ### You should NEVER enter a password on...
-- [x] Plain HTTP (no padlock)
+- [x] Plain HTTP (marked 'Not secure')
 - [ ] HTTPS on the official domain
 - [ ] A site you reached by typing its address
 - [ ] Your bank's HTTPS app

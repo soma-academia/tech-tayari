@@ -17,15 +17,15 @@ video_channel: Code.org
 
 ### 🔒 Strong, unique passwords
 
-Use a long password and a different one for each important account. A passphrase like 'twoGoats!eatGrass' is strong and easier to remember than 'p@ss'. Never reuse your email password elsewhere.
+Use a long password and a different one for each important account. A passphrase like 'twoGoats!eatGrass' is strong and easier to remember than 'p@ss'. Make up your own; never copy an example. Never reuse your email password elsewhere.
 
 ### 🔑 Two-step verification
 
-Turn on 2FA (two-step verification) where you can: a password PLUS a code (SMS (Short Message Service, a text message) or an app). Even if someone learns your password, they still can't get in. Like two locks on one door.
+Turn on 2FA (two-step verification) where you can: a password PLUS a code (SMS (Short Message Service, a text message) or an app). Even if someone learns your password, they still need the code to get in. Like two locks on one door. Never share that code with anyone.
 
 ### 🎣 Phishing and scams
 
-Phishing is a fake message pretending to be a bank, M-Pesa or a friend, trying to steal your login or money. Clues: urgency ('act NOW'), odd links, spelling mistakes, requests for a PIN (Personal Identification Number) or password. Confirm before you click.
+Phishing is a fake message pretending to be a bank, M-Pesa or a friend, trying to steal your login or money. Clues: urgency ('act NOW'), odd links, spelling mistakes, requests for a PIN (Personal Identification Number) or password. Some scams are well written, so good spelling doesn't prove a message is real. Confirm before you click.
 
 ### 👤 Your digital footprint
 
@@ -63,7 +63,7 @@ Header: Email · Inbox
 - Dear customer,
 - We noticed unusual activity on your PesaFast wallet.
 - To keep your KSh 12,450 safe, reply with your PIN and ID number, or confirm them here:
-  > 🚩 No real service ever asks for your PIN. Never share it with anyone.
+  > 🚩 No real company asks for your PIN by email, SMS or phone call. Never share it with anyone.
 - http://pesafast-verify.co.ke.secure-login.xyz/confirm
   > 🚩 Read the domain from the right: it really ends in secure-login.xyz, not a PesaFast site. And it is http, not https.
 - Thank you, PesaFast Team
@@ -98,7 +98,7 @@ Why: Length makes a password hard to guess, and using a different one per accoun
 - [ ] A second password you share with a friend
 - [ ] A longer password
 - [ ] A lock that stops the phone being stolen
-Why: Even if someone learns your password, they still need the code from your phone or app, so they cannot get in.
+Why: Even if someone learns your password, they still need the code from your phone or app, which makes breaking in much harder.
 
 ### Phishing is...
 - [x] A fake message trying to steal your login or money
@@ -121,7 +121,7 @@ Why: Scammers rush you so you act before thinking, and real companies never need
 - [ ] Disappear on its own after a few days
 Why: Once something is posted, others can screenshot or share it, so it may stay online long after you delete your copy.
 
-### Real banks and M-Pesa will NEVER ask for your...
+### Staff from a real bank or M-Pesa will NEVER ask for your...
 - [x] PIN or full password
 - [ ] Name when you call customer care
 - [ ] Phone number when you open an account
